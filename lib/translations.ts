@@ -1,0 +1,364 @@
+export type Lang = "fr" | "en";
+export type Word = { t: string; accent?: boolean };
+
+const fr = {
+  bossBar: {
+    label: "L'ENVIE",
+    toasts: [
+      "L'Envie apparaît. Le combat commence.",
+      "Chaque geste que tu découvres lui inflige des dégâts.",
+      "Elle vacille.",
+      "Plus que quelques dégâts avant la victoire.",
+      "Coup final. Victoire.",
+    ] as string[],
+  },
+  hero: {
+    line1: [
+      { t: "Chaque" },
+      { t: "envie" },
+      { t: "est" },
+      { t: "un" },
+      { t: "boss.", accent: true },
+    ] as Word[],
+    line2: [
+      { t: "Toi," },
+      { t: "t'as" },
+      { t: "un" },
+      { t: "plan" },
+      { t: "d'attaque." },
+    ] as Word[],
+    body: "AshHero transforme chaque envie en combat que tu peux gagner, avec de vraies armes : respirer, boire, tenir bon.",
+    cta: "Commence ton run",
+    soon: "Bientôt sur iOS & Android",
+  },
+  manifesto: {
+    title: "Une envie, ce n'est pas une faiblesse. C'est un boss.",
+    bossLabel: "L'Envie, le boss violet",
+    bodyPre: "Elle a un nom : ",
+    bossName: "L'Envie",
+    bodyPost:
+      ". Elle attaque par vagues, elle mise sur ta fatigue. Et comme tout boss, elle a une barre de vie qui descend à chaque fois que tu résistes.",
+  },
+  howItWorks: {
+    title: "Trois étapes entre toi et ta prochaine victoire",
+    subtitle:
+      "Pas de méditation forcée. Pas de discours culpabilisant. Un système de combat qui rend chaque moment difficile concret — et gagnable.",
+    steps: [
+      {
+        num: "01",
+        title: "L'envie frappe",
+        body: "Une notification détecte le moment critique. L'Envie apparaît, avec ses points de vie affichés — le combat commence.",
+      },
+      {
+        num: "02",
+        title: "Tu contre-attaques",
+        body: "Respiration, verre d'eau, marche de deux minutes : chaque action réelle est une attaque qui inflige de vrais dégâts au boss.",
+      },
+      {
+        num: "03",
+        title: "Tu montes de niveau",
+        body: "Victoire, série de jours, nouveaux badges. Ash évolue avec toi, combat après combat.",
+      },
+    ],
+  },
+  appShowcase: {
+    title: "De l'onboarding au combat",
+    subtitle:
+      "Un vrai aperçu des écrans : zone claire pour la personnalisation, zone sombre pour l'arène.",
+    captions: [
+      "Onboarding : profil de combat personnalisé",
+      "Combat : chaque action réelle inflige de vrais dégâts",
+      "Victoire : série, XP et badges de combat",
+    ] as string[],
+    daysLabel: "Jours sans céder",
+    xpBadge: "+240 XP · Nouveau badge débloqué",
+  },
+  combatDemo: {
+    scrollHint: "L'arène t'attend — scrolle pour combattre",
+    bossLabel: "L'Envie · Nv 3",
+    heroLabel: "Ash · Nv 5",
+    heroHpLabel: "PV",
+    victory: "Victoire !",
+    rewardXp: "+45 XP",
+    rewardGold: "+20 or",
+    streak: "Série ×4",
+    moves: ["Respirer", "Eau", "Distraire", "Spécial"] as string[],
+  },
+  featuresBento: {
+    title: "Tout un RPG au service de ton sevrage",
+    subtitle:
+      "Stats, humeur, défenses, jalons : chaque mécanique de jeu suit un vrai levier de sevrage.",
+    stats: {
+      label: "Ton run en chiffres",
+      unit: "jours sans vape",
+      level: "Niveau 5",
+      xp: "230 / 400 XP",
+      savedLabel: "économisés",
+      puffsLabel: "bouffées évitées",
+    },
+    mood: {
+      label: "Mood tracker",
+      title: "Ton humeur cette semaine",
+      desc: "Les envies baissent quand ton humeur remonte.",
+      days: ["L", "M", "M", "J", "V", "S", "D"] as string[],
+    },
+    defenses: {
+      label: "Tes défenses",
+      title: "Tes habitudes deviennent ton armure",
+      items: [
+        { name: "Hydratation", detail: "3 verres aujourd'hui", stat: "+5 DÉF" },
+        { name: "Respiration", detail: "2 séances cette semaine", stat: "+8 DÉF" },
+        { name: "Sommeil", detail: "Se débloque au niveau 7", stat: "?" },
+      ],
+    },
+    arenas: {
+      arenaLabel: "Arène de nuit",
+      title: "Des arènes qui évoluent avec toi",
+      desc: "Plus ton run avance, plus les boss changent de forme — et plus tes victoires rapportent.",
+    },
+    milestones: {
+      label: "Jalons",
+      title: "Chaque cap est une victoire",
+      desc: "24 h, 3 jours, 7 jours… ton prochain jalon brille déjà.",
+      items: ["24 h ✓", "3 j ✓", "7 j ✓"] as string[],
+      next: "14 j",
+    },
+  },
+  pricing: {
+    title: "Gratuit pour combattre, Premium pour dominer",
+    subtitle:
+      "Le cœur du jeu reste gratuit. Premium donne à ton héros des armes en plus, pas un avantage obligatoire.",
+    free: {
+      name: "Gratuit",
+      price: "0 €",
+      period: "/ toujours",
+      desc: "Le jeu complet, sans limite de temps.",
+      perks: [
+        "Combats illimités contre L'Envie",
+        "Niveaux, badges et séries de victoires",
+        "Suivi d'humeur et de progression",
+        "Une arène de départ",
+      ] as string[],
+    },
+    premium: {
+      name: "AshHero Premium",
+      price: "2,99 €",
+      period: "/ mois",
+      desc: "ou 19,99 € / an, soit 1,67 € par mois.",
+      perks: [
+        "Tout ce qu'il y a dans Gratuit",
+        "Attaques spéciales illimitées",
+        "Statistiques et tendances avancées",
+        "Arènes et boss exclusifs",
+        "Sauvegarde cloud de ta progression",
+      ] as string[],
+    },
+  },
+  finalCta: {
+    title: "Ton premier boss t'attend",
+    body: "AshHero arrive sur iOS et Android. Inscris-toi : les premiers de la guilde auront un accès anticipé à l'arène — et un badge fondateur.",
+    heroLabel: "Ash en pose de victoire, les bras levés",
+  },
+  waitlist: {
+    label: "Ton email",
+    placeholder: "ton@email.com",
+    button: "Rejoins la guilde",
+    sending: "Envoi…",
+    success: "Bienvenue dans la guilde, héros. On t'écrit dès que l'arène ouvre.",
+    emailError: "Entre un email valide pour rejoindre la guilde.",
+    sendError: "L'envoi a échoué — réessaie dans un instant.",
+    notReady: "La waitlist n'est pas encore branchée (NEXT_PUBLIC_FORMSPREE_ID manquant).",
+  },
+  footer: {
+    copyright: "Chaque envie est un combat que tu peux gagner.",
+    links: [
+      { href: "/faq", label: "FAQ" },
+      { href: "/confidentialite", label: "Confidentialité" },
+      { href: "/cgu", label: "CGU" },
+      { href: "/mentions-legales", label: "Mentions légales" },
+    ],
+    navLabel: "Liens légaux",
+  },
+};
+
+const en: typeof fr = {
+  bossBar: {
+    label: "THE CRAVING",
+    toasts: [
+      "The Craving appears. The fight begins.",
+      "Every move you discover deals damage to it.",
+      "It's weakening.",
+      "Just a few more hits until victory.",
+      "Final blow. Victory.",
+    ],
+  },
+  hero: {
+    line1: [
+      { t: "Every" },
+      { t: "craving" },
+      { t: "is" },
+      { t: "a" },
+      { t: "boss.", accent: true },
+    ],
+    line2: [
+      { t: "You've" },
+      { t: "got" },
+      { t: "a" },
+      { t: "battle" },
+      { t: "plan." },
+    ],
+    body: "AshHero turns every craving into a fight you can win — with real weapons: breathe, drink water, hold on.",
+    cta: "Start your run",
+    soon: "Coming soon on iOS & Android",
+  },
+  manifesto: {
+    title: "A craving isn't a weakness. It's a boss.",
+    bossLabel: "The Craving, the purple boss",
+    bodyPre: "It has a name: ",
+    bossName: "The Craving",
+    bodyPost:
+      ". It strikes in waves, feeding on your exhaustion. And like every boss, it has a health bar that drops every time you resist.",
+  },
+  howItWorks: {
+    title: "Three steps between you and your next victory",
+    subtitle:
+      "No forced meditation. No guilt trips. A combat system that turns every tough moment into something concrete — and winnable.",
+    steps: [
+      {
+        num: "01",
+        title: "The craving hits",
+        body: "A notification detects the critical moment. The Craving appears with its health bar — the fight begins.",
+      },
+      {
+        num: "02",
+        title: "You counter-attack",
+        body: "Breathing, a glass of water, a two-minute walk: each real action is an attack that deals real damage to the boss.",
+      },
+      {
+        num: "03",
+        title: "You level up",
+        body: "Victory, day streaks, new badges. Ash evolves with you, fight after fight.",
+      },
+    ],
+  },
+  appShowcase: {
+    title: "From onboarding to battle",
+    subtitle: "A real preview of the screens: light zone for customization, dark zone for the arena.",
+    captions: [
+      "Onboarding: personalized combat profile",
+      "Battle: every real action deals real damage",
+      "Victory: streaks, XP and combat badges",
+    ],
+    daysLabel: "Days without giving in",
+    xpBadge: "+240 XP · New badge unlocked",
+  },
+  combatDemo: {
+    scrollHint: "The arena awaits — scroll to fight",
+    bossLabel: "The Craving · Lv 3",
+    heroLabel: "Ash · Lv 5",
+    heroHpLabel: "HP",
+    victory: "Victory!",
+    rewardXp: "+45 XP",
+    rewardGold: "+20 gold",
+    streak: "Streak ×4",
+    moves: ["Breathe", "Water", "Distract", "Special"],
+  },
+  featuresBento: {
+    title: "A full RPG for your quit journey",
+    subtitle:
+      "Stats, mood, defenses, milestones: every game mechanic follows a real quitting lever.",
+    stats: {
+      label: "Your run by the numbers",
+      unit: "days without vaping",
+      level: "Level 5",
+      xp: "230 / 400 XP",
+      savedLabel: "saved",
+      puffsLabel: "puffs avoided",
+    },
+    mood: {
+      label: "Mood tracker",
+      title: "Your mood this week",
+      desc: "Cravings drop when your mood goes up.",
+      days: ["M", "T", "W", "T", "F", "S", "S"],
+    },
+    defenses: {
+      label: "Your defenses",
+      title: "Your habits become your armor",
+      items: [
+        { name: "Hydration", detail: "3 glasses today", stat: "+5 DEF" },
+        { name: "Breathing", detail: "2 sessions this week", stat: "+8 DEF" },
+        { name: "Sleep", detail: "Unlocks at level 7", stat: "?" },
+      ],
+    },
+    arenas: {
+      arenaLabel: "Night arena",
+      title: "Arenas that evolve with you",
+      desc: "The further your run goes, the more bosses change form — and the more your victories pay off.",
+    },
+    milestones: {
+      label: "Milestones",
+      title: "Every milestone is a victory",
+      desc: "24 h, 3 days, 7 days… your next milestone is already glowing.",
+      items: ["24 h ✓", "3 d ✓", "7 d ✓"],
+      next: "14 d",
+    },
+  },
+  pricing: {
+    title: "Free to fight, Premium to dominate",
+    subtitle:
+      "The core game stays free. Premium gives your hero extra weapons — not a mandatory advantage.",
+    free: {
+      name: "Free",
+      price: "€0",
+      period: "/ forever",
+      desc: "The full game, no time limit.",
+      perks: [
+        "Unlimited fights against The Craving",
+        "Levels, badges and victory streaks",
+        "Mood and progress tracking",
+        "One starting arena",
+      ],
+    },
+    premium: {
+      name: "AshHero Premium",
+      price: "€2.99",
+      period: "/ month",
+      desc: "or €19.99 / year — just €1.67 per month.",
+      perks: [
+        "Everything in Free",
+        "Unlimited special attacks",
+        "Advanced stats and trends",
+        "Exclusive arenas and bosses",
+        "Cloud save of your progress",
+      ],
+    },
+  },
+  finalCta: {
+    title: "Your first boss is waiting",
+    body: "AshHero is coming to iOS and Android. Sign up: the first guild members get early arena access — and a founder badge.",
+    heroLabel: "Ash in victory pose, arms raised",
+  },
+  waitlist: {
+    label: "Your email",
+    placeholder: "your@email.com",
+    button: "Join the guild",
+    sending: "Sending…",
+    success: "Welcome to the guild, hero. We'll write as soon as the arena opens.",
+    emailError: "Enter a valid email to join the guild.",
+    sendError: "Send failed — please try again.",
+    notReady: "Waitlist not connected yet (NEXT_PUBLIC_FORMSPREE_ID missing).",
+  },
+  footer: {
+    copyright: "Every craving is a fight you can win.",
+    links: [
+      { href: "/faq", label: "FAQ" },
+      { href: "/confidentialite", label: "Privacy" },
+      { href: "/cgu", label: "Terms" },
+      { href: "/mentions-legales", label: "Legal" },
+    ],
+    navLabel: "Legal links",
+  },
+};
+
+export type Translations = typeof fr;
+export const translations: Record<Lang, Translations> = { fr, en };
