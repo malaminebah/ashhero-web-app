@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+/* ============================================================
+   AshHero — Design tokens
+   Source : assets/ashhero-ui-frames_1.html (22 frames de l'app).
+   Chaque token référence le sélecteur d'origine dans le fichier
+   de référence — ne pas modifier une valeur sans vérifier la source.
+   Tailwind v4 : tout token --color-* / --radius-* / --shadow-*
+   déclaré ici génère les utilities correspondantes
+   (ex. bg-flow-bg, rounded-card, shadow-chunky-hp).
+   ============================================================ */
+
+@theme {
+  /* ---------- Typo — Nunito 400/600/700/800/900 (body de la réf) ---------- */
+  --font-sans: var(--font-nunito), -apple-system, "SF Pro Rounded", sans-serif;
+  /* Police d'affichage — titres de la v2 (utility `font-display`). */
+  --font-display: var(--font-bricolage), var(--font-nunito), sans-serif;
+
+  /* ---------- Zone Flow (claire) ---------- */
+  --color-flow-bg: #edeaf6; /* body — lavande sections paires */
+  --color-flow-bg-alt: #e5ddf5; /* frame 2 « Respiration » */
+  --color-flow-surface: #fdfaf5; /* .flow, .card-w */
+  /* Crème chaud — sections impaires (alternance avec lavande) */
+  --color-section-cream: #f4efe2;
+  --color-primary: #7c3aed; /* .btn-p, .prog i, .choice.on */
+  --color-primary-deep: #5b21b6; /* texte .btn-s */
+  --color-primary-soft: #f3eeff; /* fond .btn-s */
+  --color-primary-tint: #f6f2ff; /* fond .choice.on */
+  --color-brand: #9b87f5; /* .logo « ashhero » */
+  --color-heading-plum: #3b2b63; /* h1.page, .flabel b */
+  --color-ink: #171717; /* .flow texte principal */
+  --color-ink-2: #64748b; /* .body */
+  --color-ink-3: #94a3b8; /* .cap */
+
+  /* Texte de premier plan (utility `text-fg`) — le site est clair partout. */
+  --color-fg: #171717;
+  /* Fond « nuit » — réservé aux écrans d'arène auto-contenus (mockups
+     téléphone, aperçu de carte) qui restent volontairement sombres. */
+  --color-night: #08000f;
+  --color-border-light: #e5e7eb; /* .inp input, .choice */
+  --color-track-light: #f1f5f9; /* .prog */
+  --color-tile-mint: #c8edd6; /* .tile (fond héros welcome) */
+  --color-confetti-gold: #f5c518; /* confettis promesse, lauriers */
+
+  /* ---------- Zone Game — sections de contenu, en clair ---------- */
+  --color-game-bg: #edeaf6;
+  --color-game-card: #fdfaf5; /* off-white chaud — plus de blanc pur */
+  --color-game-card-alt: #f5f1fc;
+  --color-game-card-deep: #ede8f9;
+  --color-game-msg: #f3eeff;
+  --color-game-label: #64748b;
+  --color-game-locked: #b8abd6; /* jalons/badges verrouillés */
+
+  /* HP / succès — .ck-g, barres PV, tab.on */
+  --color-hp: #22c55e;
+  --color-hp-dark: #16a34a; /* départ du gradient PV */
+  --color-hp-shadow: #15803d; /* box-shadow chunky vert */
+  --color-hp-light: #bbf7d0; /* nom du héros en combat */
+  --color-hp-soft: #86efac; /* humeur positive */
+
+  /* Boss « L'Envie » — barre boss, sprite b-idle */
+  --color-boss: #a855f7;
+  --color-boss-dark: #7e22ce; /* départ du gradient barre boss */
+  --color-boss-light: #c084fc;
+  --color-boss-pale: #e9d5ff; /* nom du boss, texte badges */
+  --color-boss-deep: #581c87; /* ombre chunky violette */
+  --color-boss-night: #3b0764; /* bouche du boss */
+
+  /* Danger / dégâts — .dmg riposte, défaite */
+  --color-danger: #ef4444;
+  --color-danger-light: #fca5a5;
+
+  /* Or premium — .ck-o, « Victoire ! », paywall */
+  --color-gold: #fbbf24;
+  --color-gold-light: #fcd34d;
+  --color-gold-ink: #3b2000; /* texte sur fond or */
+  --color-gold-shadow: #b45309; /* box-shadow chunky or */
+
+  /* XP — .bar-xp */
+  --color-xp: #f59e0b;
+
+  /* Eau — .ck-b, splash attaque */
+  --color-water: #3b82f6;
+  --color-water-shadow: #1d4ed8;
+  --color-water-light: #60a5fa;
+  --color-water-pale: #93c5fd;
+  --color-water-mist: #bfdbfe;
+
+  /* Neutre « Distraire » — .ck-gr */
+  --color-neutral-move: #64748b;
+  --color-neutral-move-shadow: #334155;
+
+  /* ---------- Radius ---------- */
+  --radius-pill: 999px; /* .btn, .dmg, badges */
+  --radius-card: 20px; /* .gcard, .card-w, .choice, .arena */
+  --radius-chunky: 18px; /* .ck */
+  --radius-msg: 16px; /* .msg */
+  --radius-input: 14px; /* .inp input */
+  --radius-tile: 28px; /* .tile, modal paywall */
+  --radius-tabbar: 22px; /* .tabbar */
+
+  /* ---------- Ombres ---------- */
+  /* Signature « chunky » : offset vertical plein, AUCUN blur (cf. .ck-g) */
+  --shadow-chunky-hp: 0 5px 0 #15803d;
+  --shadow-chunky-water: 0 5px 0 #1d4ed8;
+  --shadow-chunky-neutral: 0 5px 0 #334155;
+  --shadow-chunky-gold: 0 5px 0 #b45309;
+  --shadow-chunky-boss: 0 5px 0 #581c87;
+  /* États enfoncés (hover/tap) — course réduite, cf. physique demandée */
+  --shadow-chunky-hp-pressed: 0 2px 0 #15803d;
+  --shadow-chunky-water-pressed: 0 2px 0 #1d4ed8;
+  --shadow-chunky-neutral-pressed: 0 2px 0 #334155;
+  --shadow-chunky-gold-pressed: 0 2px 0 #b45309;
+  --shadow-chunky-boss-pressed: 0 2px 0 #581c87;
+  --shadow-card-light: 0 4px 16px rgba(0, 0, 0, 0.06); /* .card-w */
+  --shadow-tabbar: 0 12px 30px rgba(0, 0, 0, 0.55); /* .tabbar */
+  --shadow-glow-gold: 0 0 14px rgba(251, 191, 36, 0.25); /* jalon 14 j */
+  --shadow-modal: 0 30px 80px rgba(0, 0, 0, 0.7); /* paywall */
+  --shadow-frame: 0 24px 64px rgba(0, 0, 0, 0.16); /* .frame */
+  --shadow-breathe: 0 12px 32px rgba(124, 58, 237, 0.18); /* cercle respiration */
+}
+
+/* Bordures translucides des cartes de contenu (cf. .gcard / .bar) */
+:root {
+  --game-border: rgba(30, 10, 60, 0.1);
+  --game-border-strong: rgba(30, 10, 60, 0.16);
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-flow-bg);
+  color: var(--color-ink);
+  overflow-x: hidden;
+}
+
+/* Focus clavier — anneau or, cohérent avec l'identité "boss fight" plutôt
+   qu'un outline navigateur générique. Jamais retiré sans remplacement. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2.5px solid var(--color-gold);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+@layer components {
+  /* Gradient d'arène — .arena de la référence, à l'identique */
+  .arena-gradient {
+    background: linear-gradient(180deg, #160329 0%, #2d0a4e 48%, #0d3321 100%);
+  }
+  /* Segmentation des barres de vie — .seg de la référence */
+  .bar-segments {
+    background: repeating-linear-gradient(
+      90deg,
+      transparent 0 20px,
+      rgba(0, 0, 0, 0.4) 20px 22px
+    );
+  }
+  /* Ciel étoilé des arènes — .st de la référence (box-shadow multiple) */
+  .arena-stars {
+    position: absolute;
+    top: 22px;
+    left: 28px;
+    width: 2px;
+    height: 2px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow:
+      42px 12px #fff,
+      92px 32px rgba(255, 255, 255, 0.6),
+      148px 4px #fff,
+      206px 26px rgba(255, 255, 255, 0.7),
+      258px 10px #fff,
+      296px 38px rgba(255, 255, 255, 0.5),
+      322px 6px #fff,
+      180px 46px rgba(255, 255, 255, 0.45);
+  }
+  /* Sol de l'arène — .ground */
+  .arena-ground {
+    background: linear-gradient(180deg, transparent, #0e3a24);
+  }
+  /* Gradient mesh du paywall — fond des sections sombres */
+  .mesh-dark {
+    background:
+      radial-gradient(circle at 30% 20%, rgba(168, 85, 247, 0.28), transparent 55%),
+      radial-gradient(circle at 75% 70%, rgba(34, 197, 94, 0.16), transparent 50%),
+      #08000f;
+  }
+}
