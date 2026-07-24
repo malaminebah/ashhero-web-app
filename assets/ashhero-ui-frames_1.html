@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>AshHero — 22 UI Frames</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#EDEAF6;font-family:'Nunito',-apple-system,'SF Pro Rounded',sans-serif;display:flex;flex-wrap:wrap;gap:44px;padding:48px;justify-content:center}
+h1.page{width:100%;text-align:center;font-size:20px;color:#3b2b63;font-weight:800;margin-bottom:-8px}
+.fw{display:flex;flex-direction:column;align-items:center}
+.frame{width:390px;height:844px;border-radius:44px;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,.16);position:relative;flex-shrink:0}
+.flabel{text-align:center;margin-top:12px;font-size:13px;color:#64748B;max-width:390px;line-height:1.5}
+.flabel b{color:#3b2b63}
+/* status bar / home indicator */
+.sb{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 26px;position:absolute;top:0;left:0;right:0;z-index:30}
+.sb b{font-size:15px;font-weight:700}
+.sb-l{color:#171717}.sb-d{color:#fff}
+.hi{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;z-index:30}
+.hi-l{background:#CBD5E1}.hi-d{background:rgba(255,255,255,.35)}
+/* flow zone */
+.flow{background:#fff;color:#171717}
+.pad{padding:0 24px}
+.logo{font-size:28px;font-weight:800;color:#9B87F5;letter-spacing:-.5px}
+.t1{font-size:24px;font-weight:700;letter-spacing:-.4px;line-height:1.25}
+.t2{font-size:17px;font-weight:600}
+.body{font-size:15px;color:#64748B;line-height:1.6}
+.cap{font-size:13px;color:#94A3B8}
+.btn{width:100%;height:52px;border:none;border-radius:999px;font-size:17px;font-weight:700;font-family:inherit;cursor:pointer;letter-spacing:-.2px;display:flex;align-items:center;justify-content:center}
+.btn-p{background:#7C3AED;color:#fff}
+.btn-s{background:#F3EEFF;color:#5B21B6;font-weight:600}
+.tile{background:#C8EDD6;border-radius:28px;display:flex;align-items:center;justify-content:center;margin:0 auto}
+.card-w{background:#fff;border-radius:20px;padding:20px;box-shadow:0 4px 16px rgba(0,0,0,.06)}
+.inp label{display:block;font-size:13px;font-weight:600;color:#374151;margin-bottom:6px}
+.inp input{width:100%;height:52px;border:1.5px solid #E5E7EB;border-radius:14px;padding:0 16px;font-size:16px;font-family:inherit;color:#171717;background:#fff;outline:none}
+.prog{height:4px;background:#F1F5F9;border-radius:2px;overflow:hidden}
+.prog i{display:block;height:100%;background:#7C3AED;border-radius:2px}
+.choice{border:2px solid #E5E7EB;border-radius:20px;padding:20px;display:flex;align-items:center;gap:14px;background:#fff;font-weight:700;font-size:16px}
+.choice.on{border-color:#7C3AED;background:#F6F2FF}
+/* game zone */
+.game{background:#08000f;color:#fff}
+.gpad{padding:0 20px}
+.gcard{background:#150826;border:1px solid rgba(255,255,255,.07);border-radius:20px;padding:16px}
+.glabel{font-size:11px;font-weight:700;color:#8b7aa8;text-transform:uppercase;letter-spacing:.6px}
+.bar{height:14px;border-radius:7px;background:#1d0b2b;border:1.5px solid rgba(255,255,255,.18);overflow:hidden;position:relative;display:flex}
+.bar i{display:block;height:100%}
+.seg{position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 20px,rgba(0,0,0,.4) 20px 22px);border-radius:6px}
+.bar-xp{height:9px;border-radius:5px;background:#1d0b2b;border:1px solid rgba(255,255,255,.15);overflow:hidden}
+.bar-xp i{display:block;height:100%;background:linear-gradient(90deg,#f59e0b,#fbbf24);border-radius:5px}
+.msg{background:#160826;border:1.5px solid rgba(168,85,247,.45);border-radius:16px;padding:12px 16px;font-size:14px;font-weight:700;line-height:1.45}
+.ck{border:none;border-radius:18px;font-family:inherit;font-weight:800;color:#fff;height:66px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:14px;position:relative;cursor:pointer}
+.ck svg{width:20px;height:20px}
+.ck small{font-size:10px;font-weight:800;opacity:.9}
+.ck-g{background:#22c55e;box-shadow:0 5px 0 #15803d}
+.ck-b{background:#3b82f6;box-shadow:0 5px 0 #1d4ed8}
+.ck-gr{background:#64748b;box-shadow:0 5px 0 #334155}
+.ck-o{background:linear-gradient(180deg,#fcd34d,#fbbf24);box-shadow:0 5px 0 #b45309;color:#3b2000}
+.ck.off{filter:grayscale(.55) brightness(.55)}
+.ck .badge{position:absolute;top:-8px;right:-6px;background:#0f0020;border:1.5px solid rgba(255,255,255,.25);border-radius:999px;font-size:9px;font-weight:800;padding:3px 7px;color:#e9d5ff}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tabbar{position:absolute;left:20px;right:20px;bottom:22px;height:64px;background:#0f0020;border:1px solid rgba(255,255,255,.09);border-radius:22px;display:flex;align-items:center;justify-content:space-around;z-index:25;box-shadow:0 12px 30px rgba(0,0,0,.55)}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;font-weight:700;color:#8b7aa8}
+.tab.on{color:#22c55e}
+.tab svg{width:20px;height:20px}
+/* arena */
+.arena{position:relative;border-radius:20px;overflow:hidden;background:linear-gradient(180deg,#160329 0%,#2d0a4e 48%,#0d3321 100%);border:1px solid rgba(255,255,255,.08)}
+.st{position:absolute;top:22px;left:28px;width:2px;height:2px;border-radius:50%;background:#fff;box-shadow:42px 12px #fff,92px 32px rgba(255,255,255,.6),148px 4px #fff,206px 26px rgba(255,255,255,.7),258px 10px #fff,296px 38px rgba(255,255,255,.5),322px 6px #fff,180px 46px rgba(255,255,255,.45)}
+.ground{position:absolute;bottom:0;left:0;right:0;height:86px;background:linear-gradient(180deg,transparent,#0e3a24)}
+.plinth{position:absolute;height:24px;border-radius:50%;background:rgba(0,0,0,.5)}
+.dmg{position:absolute;padding:4px 11px;border-radius:999px;font-weight:900;font-size:16px;z-index:8;box-shadow:0 3px 10px rgba(0,0,0,.5)}
+.hitglow{position:absolute;border-radius:50%;z-index:5;pointer-events:none}
+.anno{position:absolute;z-index:40;font-size:10px;font-weight:800;color:#ff4d4d;background:rgba(255,255,255,.95);padding:3px 9px;border-radius:7px;border:1.5px dashed #ff4d4d}
+.hex{width:52px;height:58px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);display:flex;align-items:center;justify-content:center}
+.row{display:flex;align-items:center;justify-content:space-between}
+.spin{width:34px;height:34px;border-radius:50%;border:3.5px solid rgba(168,85,247,.2);border-top-color:#a855f7;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.setrow{display:flex;align-items:center;justify-content:space-between;padding:17px 4px;border-bottom:1px solid rgba(255,255,255,.07);font-size:15px;font-weight:600}
+.tog{width:44px;height:26px;border-radius:999px;position:relative}
+.tog i{position:absolute;top:3px;width:20px;height:20px;border-radius:50%;background:#fff}
+.tog.on{background:#22c55e}.tog.on i{right:3px}
+.tog.offt{background:#3f3355}.tog.offt i{left:3px}
+</style>
+</head>
+<body>
+<h1 class="page">AshHero — 22 frames iOS 390×844 · Flow (clair) + Game (sombre)</h1>
+
+<!-- ============ SVG SPRITE ============ -->
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<!-- HERO poses -->
+<symbol id="h-idle" viewBox="0 0 140 170">
+<ellipse cx="70" cy="50" rx="34" ry="33" fill="#2D3748"/>
+<circle cx="70" cy="52" r="26" fill="#FDDCB5"/>
+<path d="M45 40 Q70 22 95 40 L95 33 Q70 14 45 33 Z" fill="#2D3748"/>
+<circle cx="61" cy="52" r="3.5" fill="#2D3748"/><circle cx="79" cy="52" r="3.5" fill="#2D3748"/>
+<path d="M62 63 Q70 69 78 63" stroke="#2D3748" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<rect x="38" y="82" width="64" height="58" rx="18" fill="#2D3748"/>
+<rect x="63" y="82" width="14" height="58" rx="6" fill="#68D391" opacity=".7"/>
+<rect x="29" y="88" width="14" height="42" rx="7" fill="#2D3748"/>
+<rect x="97" y="88" width="14" height="42" rx="7" fill="#2D3748"/>
+<rect x="47" y="136" width="17" height="26" rx="8" fill="#1E293B"/>
+<rect x="76" y="136" width="17" height="26" rx="8" fill="#1E293B"/>
+</symbol>
+<symbol id="h-breathe" viewBox="0 0 140 170">
+<ellipse cx="70" cy="50" rx="34" ry="33" fill="#2D3748"/>
+<circle cx="70" cy="52" r="26" fill="#FDDCB5"/>
+<path d="M45 40 Q70 22 95 40 L95 33 Q70 14 45 33 Z" fill="#2D3748"/>
+<path d="M56 52 Q61 56 66 52" stroke="#2D3748" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<path d="M74 52 Q79 56 84 52" stroke="#2D3748" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<path d="M64 64 Q70 68 76 64" stroke="#2D3748" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<rect x="38" y="82" width="64" height="58" rx="18" fill="#2D3748"/>
+<rect x="63" y="82" width="14" height="58" rx="6" fill="#68D391" opacity=".7"/>
+<rect x="33" y="92" width="14" height="38" rx="7" fill="#2D3748" transform="rotate(14 40 92)"/>
+<rect x="93" y="92" width="14" height="38" rx="7" fill="#2D3748" transform="rotate(-14 100 92)"/>
+<rect x="47" y="136" width="17" height="26" rx="8" fill="#1E293B"/>
+<rect x="76" y="136" width="17" height="26" rx="8" fill="#1E293B"/>
+</symbol>
+<symbol id="h-attack" viewBox="0 0 150 170">
+<g transform="rotate(6 75 90)">
+<ellipse cx="70" cy="50" rx="34" ry="33" fill="#2D3748"/>
+<circle cx="70" cy="52" r="26" fill="#FDDCB5"/>
+<path d="M45 40 Q70 22 95 40 L95 33 Q70 14 45 33 Z" fill="#2D3748"/>
+<path d="M55 46 L67 49" stroke="#2D3748" stroke-width="3" stroke-linecap="round"/>
+<path d="M85 49 L97 45" stroke="#2D3748" stroke-width="3" stroke-linecap="round"/>
+<circle cx="62" cy="54" r="3.5" fill="#2D3748"/><circle cx="80" cy="54" r="3.5" fill="#2D3748"/>
+<path d="M64 64 L78 64" stroke="#2D3748" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="38" y="82" width="64" height="58" rx="18" fill="#2D3748"/>
+<rect x="63" y="82" width="14" height="58" rx="6" fill="#68D391" opacity=".7"/>
+<rect x="30" y="92" width="14" height="40" rx="7" fill="#2D3748"/>
+<rect x="96" y="86" width="46" height="14" rx="7" fill="#2D3748"/>
+<circle cx="142" cy="93" r="7" fill="#FDDCB5"/>
+<rect x="45" y="136" width="17" height="26" rx="8" fill="#1E293B"/>
+<rect x="80" y="136" width="17" height="26" rx="8" fill="#1E293B" transform="rotate(10 88 149)"/>
+</g>
+</symbol>
+<symbol id="h-hurt" viewBox="0 0 140 170">
+<g transform="rotate(-9 70 100)">
+<ellipse cx="70" cy="50" rx="34" ry="33" fill="#2D3748"/>
+<circle cx="70" cy="52" r="26" fill="#FDDCB5"/>
+<path d="M45 40 Q70 22 95 40 L95 33 Q70 14 45 33 Z" fill="#2D3748"/>
+<path d="M57 48 L65 55 M65 48 L57 55" stroke="#2D3748" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M75 48 L83 55 M83 48 L75 55" stroke="#2D3748" stroke-width="2.5" stroke-linecap="round"/>
+<ellipse cx="70" cy="65" rx="5" ry="6" fill="#2D3748"/>
+<rect x="38" y="82" width="64" height="58" rx="18" fill="#2D3748"/>
+<rect x="63" y="82" width="14" height="58" rx="6" fill="#68D391" opacity=".7"/>
+<rect x="26" y="86" width="14" height="40" rx="7" fill="#2D3748" transform="rotate(-22 33 86)"/>
+<rect x="100" y="86" width="14" height="40" rx="7" fill="#2D3748" transform="rotate(22 107 86)"/>
+<rect x="47" y="136" width="17" height="26" rx="8" fill="#1E293B"/>
+<rect x="76" y="136" width="17" height="26" rx="8" fill="#1E293B"/>
+</g>
+</symbol>
+<symbol id="h-victory" viewBox="0 0 140 175">
+<ellipse cx="70" cy="55" rx="34" ry="33" fill="#2D3748"/>
+<circle cx="70" cy="57" r="26" fill="#FDDCB5"/>
+<path d="M45 45 Q70 27 95 45 L95 38 Q70 19 45 38 Z" fill="#2D3748"/>
+<path d="M55 55 Q61 50 66 55" stroke="#2D3748" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<path d="M74 55 Q80 50 85 55" stroke="#2D3748" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<path d="M60 66 Q70 76 80 66" stroke="#2D3748" stroke-width="3" fill="none" stroke-linecap="round"/>
+<rect x="38" y="87" width="64" height="58" rx="18" fill="#2D3748"/>
+<rect x="63" y="87" width="14" height="58" rx="6" fill="#68D391" opacity=".7"/>
+<rect x="24" y="46" width="14" height="46" rx="7" fill="#2D3748" transform="rotate(28 31 69)"/>
+<rect x="102" y="46" width="14" height="46" rx="7" fill="#2D3748" transform="rotate(-28 109 69)"/>
+<rect x="47" y="141" width="17" height="26" rx="8" fill="#1E293B"/>
+<rect x="76" y="141" width="17" height="26" rx="8" fill="#1E293B"/>
+</symbol>
+<symbol id="h-death" viewBox="0 0 160 120">
+<g transform="rotate(-76 80 60)" opacity=".85">
+<ellipse cx="80" cy="30" rx="30" ry="29" fill="#2D3748"/>
+<circle cx="80" cy="32" r="23" fill="#FDDCB5"/>
+<path d="M69 28 L76 34 M76 28 L69 34" stroke="#2D3748" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M85 28 L92 34 M92 28 L85 34" stroke="#2D3748" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M73 43 Q80 39 87 43" stroke="#2D3748" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<rect x="52" y="58" width="56" height="50" rx="16" fill="#2D3748"/>
+<rect x="74" y="58" width="12" height="50" rx="5" fill="#68D391" opacity=".6"/>
+</g>
+</symbol>
+<!-- BOSS "L'Envie" poses -->
+<symbol id="b-idle" viewBox="0 0 170 170">
+<defs><radialGradient id="gb1" cx=".5" cy=".38" r=".75"><stop offset="0" stop-color="#c084fc"/><stop offset="1" stop-color="#581c87"/></radialGradient></defs>
+<circle cx="50" cy="34" r="9" fill="#a855f7" opacity=".35"/>
+<circle cx="122" cy="26" r="6" fill="#a855f7" opacity=".45"/>
+<circle cx="140" cy="52" r="5" fill="#c084fc" opacity=".35"/>
+<path d="M85 18 C122 18 148 50 142 92 C154 114 136 152 85 152 C34 152 16 114 28 92 C22 50 48 18 85 18 Z" fill="url(#gb1)"/>
+<circle cx="42" cy="130" r="12" fill="#6b21a8" opacity=".8"/>
+<circle cx="130" cy="134" r="10" fill="#6b21a8" opacity=".8"/>
+<path d="M56 66 L82 76 L58 84 Z" fill="#f5e7ff"/>
+<path d="M114 66 L88 76 L112 84 Z" fill="#f5e7ff"/>
+<path d="M62 108 L72 100 L82 108 L92 100 L102 108 L108 102" stroke="#3b0764" stroke-width="4" fill="none" stroke-linecap="round"/>
+</symbol>
+<symbol id="b-attack" viewBox="0 0 200 170">
+<defs><radialGradient id="gb2" cx=".55" cy=".38" r=".75"><stop offset="0" stop-color="#d8b4fe"/><stop offset="1" stop-color="#581c87"/></radialGradient></defs>
+<g transform="rotate(-8 100 90)">
+<path d="M110 18 C147 18 173 50 167 92 C179 114 161 152 110 152 C59 152 41 114 53 92 C47 50 73 18 110 18 Z" fill="url(#gb2)"/>
+<path d="M56 96 C34 88 20 96 6 84 C22 108 40 108 58 116 Z" fill="#7e22ce"/>
+<circle cx="14" cy="92" r="8" fill="#a855f7" opacity=".7"/>
+<path d="M80 62 L108 74 L82 84 Z" fill="#fff"/>
+<path d="M140 62 L112 74 L138 84 Z" fill="#fff"/>
+<path d="M84 110 L96 98 L108 110 L120 98 L132 110" stroke="#3b0764" stroke-width="5" fill="none" stroke-linecap="round"/>
+</g>
+</symbol>
+<symbol id="b-hurt" viewBox="0 0 170 170">
+<defs><radialGradient id="gb3" cx=".5" cy=".4" r=".75"><stop offset="0" stop-color="#a855f7"/><stop offset="1" stop-color="#4c1d95"/></radialGradient></defs>
+<g transform="scale(1 .88) translate(0 22)">
+<path d="M85 18 C122 18 148 50 142 92 C154 114 136 152 85 152 C34 152 16 114 28 92 C22 50 48 18 85 18 Z" fill="url(#gb3)"/>
+<path d="M56 64 L68 74 M68 64 L56 74" stroke="#f5e7ff" stroke-width="5" stroke-linecap="round"/>
+<path d="M102 64 L114 74 M114 64 L102 74" stroke="#f5e7ff" stroke-width="5" stroke-linecap="round"/>
+<ellipse cx="85" cy="104" rx="12" ry="14" fill="#3b0764"/>
+</g>
+<circle cx="30" cy="40" r="7" fill="#c084fc" opacity=".5"/>
+<circle cx="146" cy="34" r="6" fill="#c084fc" opacity=".5"/>
+</symbol>
+<!-- icons -->
+<symbol id="ic-lungs" viewBox="0 0 24 24"><path d="M12 3v7M12 10c-1.5 0-2 1-3.5 1M12 10c1.5 0 2 1 3.5 1" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M8.5 9C5.5 10 4 13 4 17c0 2.5 1 3.5 2.6 3.5S9.5 19.5 9.5 17v-6.5C9.5 9.6 9.2 8.8 8.5 9Z" fill="currentColor"/><path d="M15.5 9c3 1 4.5 4 4.5 8 0 2.5-1 3.5-2.6 3.5S14.5 19.5 14.5 17v-6.5c0-.9.3-1.7 1-1.5Z" fill="currentColor"/></symbol>
+<symbol id="ic-drop" viewBox="0 0 24 24"><path d="M12 2.5C12 2.5 5.5 10 5.5 14.5a6.5 6.5 0 0 0 13 0C18.5 10 12 2.5 12 2.5Z" fill="currentColor"/></symbol>
+<symbol id="ic-pad" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5.5" fill="currentColor"/><rect x="6" y="10.5" width="6" height="2.4" rx="1.2" fill="#08000f" opacity=".55"/><rect x="7.8" y="8.7" width="2.4" height="6" rx="1.2" fill="#08000f" opacity=".55"/><circle cx="16.2" cy="11" r="1.4" fill="#08000f" opacity=".55"/><circle cx="19" cy="13.5" r="1.4" fill="#08000f" opacity=".55"/></symbol>
+<symbol id="ic-bolt" viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z" fill="currentColor"/></symbol>
+<symbol id="ic-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="3" fill="currentColor"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10" stroke="currentColor" stroke-width="2.4" fill="none"/></symbol>
+<symbol id="ic-shield" viewBox="0 0 24 24"><path d="M12 2 4 5.5V11c0 5.5 3.5 9.5 8 11 4.5-1.5 8-5.5 8-11V5.5L12 2Z" fill="currentColor"/></symbol>
+<symbol id="ic-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v8a1.5 1.5 0 0 1-1.5 1.5H14v-6h-4v6H5.5A1.5 1.5 0 0 1 4 19v-8Z" fill="currentColor"/></symbol>
+<symbol id="ic-swords" viewBox="0 0 24 24"><path d="M4 4l11 11M20 4 9 15" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M13.5 16.5 16 19M7.5 16.5 5 19M15 15l3 3M9 15l-3 3" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+<symbol id="ic-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.2" fill="currentColor"/><path d="M4 20.5c1.4-4 4.4-6 8-6s6.6 2 8 6" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" fill="none"/></symbol>
+<symbol id="ic-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="currentColor"/><circle cx="12" cy="12" r="5.5" fill="none" stroke="#b45309" stroke-width="1.8"/></symbol>
+<symbol id="ic-crown" viewBox="0 0 24 24"><path d="M3 8l4.5 3.5L12 5l4.5 6.5L21 8l-1.8 10H4.8L3 8Z" fill="currentColor"/></symbol>
+<symbol id="ic-sb" viewBox="0 0 62 14"><g fill="currentColor"><rect y="6" width="3" height="8" rx="1"/><rect x="5" y="4" width="3" height="10" rx="1"/><rect x="10" y="2" width="3" height="12" rx="1"/><rect x="15" width="3" height="14" rx="1"/><path d="M25 6a9 9 0 0 1 12 0l-2 2.4a6 6 0 0 0-8 0z"/><circle cx="31" cy="11" r="2"/><rect x="42" y="2" width="16" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="44" y="4" width="10" height="6" rx="1.5"/><rect x="59" y="5" width="2" height="4" rx="1"/></g></symbol>
+<symbol id="ic-gem" viewBox="0 0 24 24"><path d="M7 3h10l4 6-9 12L3 9l4-6Z" fill="currentColor"/><path d="M3 9h18M12 21 8.5 9M12 21 15.5 9" stroke="rgba(0,0,0,.25)" stroke-width="1.4"/></symbol>
+</svg>
+
+
+<!-- ============ ZONE FLOW (1–8) ============ -->
+
+<!-- 1. Auth welcome -->
+<div class="fw"><div class="frame flow">
+<div class="sb sb-l"><b>9:41</b><svg width="62" height="14" viewBox="0 0 62 14" fill="currentColor"><rect y="6" width="3" height="8" rx="1"/><rect x="5" y="4" width="3" height="10" rx="1"/><rect x="10" y="2" width="3" height="12" rx="1"/><rect x="15" width="3" height="14" rx="1"/><path d="M25 6a9 9 0 0 1 12 0l-2 2.4a6 6 0 0 0-8 0z"/><circle cx="31" cy="11" r="2"/><rect x="42" y="2" width="16" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="44" y="4" width="10" height="6" rx="1.5"/><rect x="59" y="5" width="2" height="4" rx="1"/></svg></div>
+<div class="pad" style="position:absolute;inset:0;padding-top:96px;display:flex;flex-direction:column;align-items:center;text-align:center">
+<div class="logo">ashhero</div>
+<div class="tile" style="width:230px;height:230px;margin-top:44px"><svg width="150" height="182"><use href="#h-idle"/></svg></div>
+<div class="t1" style="margin-top:40px">Deviens le héros<br>de ton arrêt</div>
+<div class="body" style="margin-top:12px;max-width:290px">Un coach bienveillant et des combats pour vaincre l'envie, un jour à la fois.</div>
+<div style="position:absolute;left:24px;right:24px;bottom:44px;display:flex;flex-direction:column;gap:12px">
+<button class="btn btn-p">Commencer</button>
+<button class="btn btn-s">J'ai déjà un compte</button>
+</div></div>
+<div class="hi hi-l"></div>
+</div><div class="flabel"><b>1 · Auth welcome</b> — #FFFFFF / #7C3AED / #C8EDD6 · « Deviens le héros de ton arrêt » · CTA « Commencer » / « J'ai déjà un compte »</div></div>
+
+<!-- 2. Respiration -->
+<div class="fw"><div class="frame" style="background:#E5DDF5;color:#171717">
+<div class="sb sb-l"><b>9:41</b><svg width="62" height="14" viewBox="0 0 62 14" fill="currentColor"><rect y="6" width="3" height="8" rx="1"/><rect x="5" y="4" width="3" height="10" rx="1"/><rect x="10" y="2" width="3" height="12" rx="1"/><rect x="15" width="3" height="14" rx="1"/><path d="M25 6a9 9 0 0 1 12 0l-2 2.4a6 6 0 0 0-8 0z"/><circle cx="31" cy="11" r="2"/><rect x="42" y="2" width="16" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="44" y="4" width="10" height="6" rx="1.5"/><rect x="59" y="5" width="2" height="4" rx="1"/></svg></div>
+<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 32px">
+<div style="position:relative;width:280px;height:280px;display:flex;align-items:center;justify-content:center">
+<div style="position:absolute;width:280px;height:280px;border-radius:50%;background:rgba(124,58,237,.07)"></div>
+<div style="position:absolute;width:214px;height:214px;border-radius:50%;background:rgba(124,58,237,.10)"></div>
+<div style="width:160px;height:160px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 32px rgba(124,58,237,.18)"><svg width="96" height="117"><use href="#h-breathe"/></svg></div>
+</div>
+<div class="t1" style="margin-top:44px">Prends une grande<br>inspiration</div>
+<div class="body" style="margin-top:12px">Inspire 4 s… retiens 4 s… expire 6 s.</div>
+</div>
+<div class="cap" style="position:absolute;bottom:52px;left:0;right:0;text-align:center;font-weight:600;color:#7C3AED">Passer</div>
+<div class="hi hi-l"></div>
+</div><div class="flabel"><b>2 · Respiration</b> — fond #E5DDF5 · « Prends une grande inspiration »</div></div>
+
+<!-- 3. Login email -->
+<div class="fw"><div class="frame flow">
+<div class="sb sb-l"><b>9:41</b><svg width="62" height="14" viewBox="0 0 62 14" fill="currentColor"><rect y="6" width="3" height="8" rx="1"/><rect x="5" y="4" width="3" height="10" rx="1"/><rect x="10" y="2" width="3" height="12" rx="1"/><rect x="15" width="3" height="14" rx="1"/><path d="M25 6a9 9 0 0 1 12 0l-2 2.4a6 6 0 0 0-8 0z"/><circle cx="31" cy="11" r="2"/><rect x="42" y="2" width="16" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="44" y="4" width="10" height="6" rx="1.5"/><rect x="59" y="5" width="2" height="4" rx="1"/></svg></div>
+<div class="pad" style="padding-top:104px">
+<div class="logo" style="text-align:center">ashhero</div>
+<div class="t1" style="text-align:center;margin-top:28px">Content de te revoir</div>
+<div class="body" style="text-align:center;margin-top:8px">Connecte-toi pour retrouver ta progression.</div>
+<div class="inp" style="margin-top:36px"><label>Email</label><input placeholder="ton@email.com"></div>
+<div class="inp" style="margin-top:16px"><label>Mot de passe</label><input type="password" value="••••••••"></div>
+<div class="cap" style="text-align:right;margin-top:10px;color:#7C3AED;font-weight:600">Mot de passe oublié ?</div>
+</div>
+<div style="position:absolute;left:24px;right:24px;bottom:44px;display:flex;flex-direction:column;gap:12px">
+<button class="btn btn-p">Se connecter</button>
+<button class="btn btn-s">Continuer en invité</button>
+</div>
+<div class="hi hi-l"></div>
+</div><div class="flabel"><b>3 · Login email</b> — « Se connecter » / « Continuer en invité »</div></div>
+
+<!-- 4. Onboarding step 1 -->
+<div class="fw"><div class="frame flow">
+<div class="sb sb-l"><b>9:41</b><svg width="62" height="14" viewBox="0 0 62 14" fill="currentColor"><rect y="6" width="3" height="8" rx="1"/><rect x="5" y="4" width="3" height="10" rx="1"/><rect x="10" y="2" width="3" height="12" rx="1"/><rect x="15" width="3" height="14" rx="1"/><path d="M25 6a9 9 0 0 1 12 0l-2 2.4a6 6 0 0 0-8 0z"/><circle cx="31" cy="11" r="2"/><rect x="42" y="2" width="16" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="44" y="4" width="10" height="6" rx="1.5"/><rect x="59" y="5" width="2" height="4" rx="1"/></svg></div>
+<div class="pad" style="padding-top:72px">
+<div class="row"><span style="font-size:20px;color:#94A3B8">←</span><span class="cap" style="font-weight:700">1 / 6</span></div>
+<div class="prog" style="margin-top:14px"><i style="width:16%"></i></div>
+<div class="t1" style="margin-top:40px">Ton habitude,<br>c'est plutôt…</div>
+<div class="body" style="margin-top:10px">On adapte ton parcours et tes ennemis.</div>
+<div style="display:flex;flex-direction:column;gap:14px;margin-top:36px">
+<div class="choice on"><div style="width:48px;height:48px;border-radius:14px;background:#F6F2FF;display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24"><rect x="2" y="13" width="17" height="5" rx="1.5" fill="#7C3AED"/><rect x="16" y="13" width="3" height="5" fill="#F59E0B"/><path d="M21 9c-2 0-2-3-5-3M21 12c-3.5 0-3-4.5-7-4.5" stroke="#94A3B8" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></div>Cigarettes</div>
+<div class="choice"><div style="width:48px;height:48px;border-radius:14px;background:#F1F5F9;display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="16" rx="2.5" fill="#64748B"/><rect x="10.5" y="5" width="3" height="4" rx="1" fill="#CBD5E1"/><path d="M12 20v2M6 8c-2 1-2 3 0 4M18 8c2 1 2 3 0 4" stroke="#94A3B8" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg></div>Vapoteuse</div>
+</div></div>
+<div style="position:absolute;left:24px;right:24px;bottom:44px"><button class="btn btn-p">Continuer</button></div>
+<div class="hi hi-l"></div>
+</div><div class="flabel"><b>4 · Onboarding 1/6</b> — « Ton habitude, c'est plutôt… » · Cigarettes / Vapoteuse</div></div>
+
+<!-- 5. Onboarding step 3 -->
+<div class="fw"><div class="frame flow">
+<div class="sb sb-l"><b>9:41</b><svg width="62" height="14" viewBox="0 0 62 14" fill="currentColor"><rect y="6" width="3" height="8" rx="1"/><rect x="5" y="4" width="3" height="10" rx="1"/><rect x="10" y="2" width="3" height="12" rx="1"/><rect x="15" width="3" height="14" rx="1"/><path d="M25 6a9 9 0 0 1 12 0l-2 2.4a6 6 0 0 0-8 0z"/><circle cx="31" cy="11" r="2"/><rect x="42" y="2" width="16" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="44" y="4" width="10" height="6" rx="1.5"/><rect x="59" y="5" width="2" height="4" rx="1"/></svg></div>
+<div class="pad" style="padding-top:72px;text-align:center">
+<div class="row"><span style="font-size:20px;color:#94A3B8">←</span><span class="cap" style="font-weight:700">3 / 6</span></div>
+<div class="prog" style="margin-top:14px"><i style="width:50%"></i></div>
+<div class="t1" style="margin-top:40px;text-align:left">Combien par jour,<br>en moyenne ?</div>
+<div class="body" style="margin-top:10px;text-align:left">Sois honnête — c'est ton point de départ, pas un jugement.</div>
+<div style="display:flex;align-items:center;justify-content:center;gap:28px;margin-top:64px">
+<div style="width:56px;height:56px;border-radius:50%;background:#F3EEFF;color:#5B21B6;font-size:26px;font-weight:800;display:flex;align-items:center;justify-content:center">−</div>
+<div><div style="font-size:72px;font-weight:800;letter-spacing:-2px;color:#171717;line-height:1">200</div><div class="cap" style="margin-top:6px;font-weight:600">bouffées / jour</div></div>
+<div style="width:56px;height:56px;border-radius:50%;background:#7C3AED;color:#fff;font-size:26px;font-weight:800;display:flex;align-items:center;justify-content:center">+</div>
+</div></div>
+<div style="position:absolute;left:24px;right:24px;bottom:44px"><button class="btn btn-p">Continuer</button></div>
+<div class="hi hi-l"></div>
+</div><div class="flabel"><b>5 · Onboarding 3/6</b> — « Combien par jour, en moyenne ? » · stepper quantité</div></div>
+
+<!-- 6. Onboarding step 5 -->
+<div class="fw"><div class="frame flow">
+<div class="sb sb-l"><b>9:41</b><svg width="62" height="14" viewBox="0 0 62 14" fill="currentColor"><rect y="6" width="3" height="8" rx="1"/><rect x="5" y="4" width="3" height="10" rx="1"/><rect x="10" y="2" width="3" height="12" rx="1"/><rect x="15" width="3" height="14" rx="1"/><path d="M25 6a9 9 0 0 1 12 0l-2 2.4a6 6 0 0 0-8 0z"/><circle cx="31" cy="11" r="2"/><rect x="42" y="2" width="16" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="44" y="4" width="10" height="6" rx="1.5"/><rect x="59" y="5" width="2" height="4" rx="1"/></svg></div>
+<div class="pad" style="padding-top:72px">
+<div class="row"><span style="font-size:20px;color:#94A3B8">←</span><span class="cap" style="font-weight:700">5 / 6</span></div>
+<div class="prog" style="margin-top:14px"><i style="width:83%"></i></div>
+<div class="t1" style="margin-top:40px">Quand veux-tu<br>arrêter ?</div>
+<div class="body" style="margin-top:10px">Ta quête commence à cette date.</div>
+<div style="display:flex;gap:10px;margin-top:28px">
+<div class="choice on" style="flex:1;justify-content:center;padding:14px;font-size:14px">Aujourd'hui</div>
+<div class="choice" style="flex:1;justify-content:center;padding:14px;font-size:14px">Demain</div>
+<div class="choice" style="flex:1;justify-content:center;padding:14px;font-size:14px">Une date</div>
+</div>
+<div class="card-w" style="margin-top:20px;border:1.5px solid #E5E7EB;box-shadow:none">
+<div class="row"><b style="font-size:15px">Juillet 2026</b><span class="cap">‹ ›</span></div>
+<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:14px;text-align:center;font-size:13px;color:#94A3B8">
+<span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span>
+<span style="color:#CBD5E1">29</span><span style="color:#CBD5E1">30</span><span style="color:#171717">1</span><span style="color:#171717">2</span><span style="color:#171717">3</span><span style="color:#171717">4</span><span style="color:#171717">5</span>
+<span style="color:#171717">6</span><span style="color:#171717">7</span><span style="background:#7C3AED;color:#fff;border-radius:50%;width:30px;height:30px;line-height:30px;margin:0 auto;font-weight:800">8</span><span style="color:#171717">9</span><span style="color:#171717">10</span><span style="color:#171717">11</span><span style="color:#171717">12</span>
+<span style="color:#171717">13</span><span style="color:#171717">14</span><span style="color:#171717">15</span><span style="color:#171717">16</span><span style="color:#171717">17</span><span style="color:#171717">18</span><span style="color:#171717">19</span>
+</div></div></div>
+<div style="position:absolute;left:24px;right:24px;bottom:44px"><button class="btn btn-p">Choisir cette date</button></div>
+<div class="hi hi-l"></div>
+</div><div class="flabel"><b>6 · Onboarding 5/6</b> — « Quand veux-tu arrêter ? » · date picker</div></div>
+
+<!-- 7. Promesse -->
+<div class="fw"><div class="frame flow">
+<div class="sb sb-l"><b>9:41</b><svg width="62" height="14" viewBox="0 0 62 14" fill="currentColor"><rect y="6" width="3" height="8" rx="1"/><rect x="5" y="4" width="3" height="10" rx="1"/><rect x="10" y="2" width="3" height="12" rx="1"/><rect x="15" width="3" height="14" rx="1"/><path d="M25 6a9 9 0 0 1 12 0l-2 2.4a6 6 0 0 0-8 0z"/><circle cx="31" cy="11" r="2"/><rect x="42" y="2" width="16" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="44" y="4" width="10" height="6" rx="1.5"/><rect x="59" y="5" width="2" height="4" rx="1"/></svg></div>
+<span style="position:absolute;top:120px;left:60px;width:8px;height:8px;background:#7C3AED;border-radius:50%"></span>
+<span style="position:absolute;top:96px;left:150px;width:7px;height:7px;background:#F5C518;border-radius:2px;transform:rotate(24deg)"></span>
+<span style="position:absolute;top:140px;right:70px;width:8px;height:8px;background:#EF4444;border-radius:50%"></span>
+<span style="position:absolute;top:100px;right:130px;width:7px;height:7px;background:#06B6D4;border-radius:2px;transform:rotate(-18deg)"></span>
+<span style="position:absolute;top:190px;left:34px;width:6px;height:6px;background:#F5C518;border-radius:50%"></span>
+<span style="position:absolute;top:200px;right:38px;width:6px;height:6px;background:#7C3AED;border-radius:2px;transform:rotate(40deg)"></span>
+<div class="pad" style="padding-top:120px;text-align:center">
+<div class="t1">Prêt à investir<br>en toi ?</div>
+<div class="body" style="margin-top:12px;max-width:300px;margin-left:auto;margin-right:auto">Signe ta promesse. Pas pour nous — pour toi.</div>
+<div style="margin-top:36px;border:2px dashed #CBD5E1;border-radius:24px;height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#FAFAFA">
+<svg width="120" height="90" viewBox="0 0 120 90" fill="none"><path d="M14 52 C30 70 38 74 46 62 C58 42 74 20 106 12" stroke="#7C3AED" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div class="cap">Dessine ta coche pour t'engager</div>
+</div></div>
+<div style="position:absolute;left:24px;right:24px;bottom:44px"><button class="btn btn-p">Je m'engage</button></div>
+<div class="hi hi-l"></div>
+</div><div class="flabel"><b>7 · Promesse</b> — « Prêt à investir en toi ? » · zone dessin + confettis · « Je m'engage »</div></div>
+
+<!-- 8. Social proof -->
+<div class="fw"><div class="frame flow">
+<div class="sb sb-l"><b>9:41</b><svg width="62" height="14" viewBox="0 0 62 14" fill="currentColor"><rect y="6" width="3" height="8" rx="1"/><rect x="5" y="4" width="3" height="10" rx="1"/><rect x="10" y="2" width="3" height="12" rx="1"/><rect x="15" width="3" height="14" rx="1"/><path d="M25 6a9 9 0 0 1 12 0l-2 2.4a6 6 0 0 0-8 0z"/><circle cx="31" cy="11" r="2"/><rect x="42" y="2" width="16" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="44" y="4" width="10" height="6" rx="1.5"/><rect x="59" y="5" width="2" height="4" rx="1"/></svg></div>
+<div class="pad" style="padding-top:110px;text-align:center">
+<svg width="190" height="110" viewBox="0 0 190 110" fill="none">
+<path d="M40 96 C10 78 4 40 16 14 C20 42 30 66 56 84" stroke="#F5C518" stroke-width="7" stroke-linecap="round" fill="none"/>
+<path d="M150 96 C180 78 186 40 174 14 C170 42 160 66 134 84" stroke="#F5C518" stroke-width="7" stroke-linecap="round" fill="none"/>
+<text x="95" y="66" text-anchor="middle" font-family="Nunito, sans-serif" font-size="42" font-weight="800" fill="#171717">87 %</text>
+</svg>
+<div class="t1" style="margin-top:20px">réduisent leur conso<br>dès la 1ʳᵉ semaine</div>
+<div class="body" style="margin-top:12px;max-width:300px;margin:12px auto 0">Rejoins 12 000 héros qui affrontent l'Envie chaque jour avec AshHero.</div>
+<div style="display:flex;gap:12px;margin-top:36px">
+<div class="card-w" style="flex:1;border:1.5px solid #EEE;box-shadow:none"><div style="font-size:24px;font-weight:800;color:#7C3AED">12 000+</div><div class="cap" style="margin-top:4px">héros actifs</div></div>
+<div class="card-w" style="flex:1;border:1.5px solid #EEE;box-shadow:none"><div style="font-size:24px;font-weight:800;color:#22c55e">340 k</div><div class="cap" style="margin-top:4px">combats gagnés</div></div>
+</div></div>
+<div style="position:absolute;left:24px;right:24px;bottom:44px"><button class="btn btn-p">C'est parti !</button></div>
+<div class="hi hi-l"></div>
+</div><div class="flabel"><b>8 · Social proof</b> — lauriers or · « 87 % réduisent leur conso dès la 1ʳᵉ semaine » · « C'est parti ! »</div></div>
+<!-- ============ ZONE GAME — DASHBOARD (9–10) ============ -->
+
+<!-- 9. Home jour normal -->
+<div class="fw"><div class="frame game">
+<div class="sb sb-d"><b>9:41</b><svg width="62" height="14"><use href="#ic-sb"/></svg></div>
+<div class="gpad" style="position:absolute;inset:0;padding-top:60px;padding-bottom:100px;overflow:hidden">
+<div class="row">
+<div style="display:flex;align-items:center;gap:10px">
+<div style="width:44px;height:44px;border-radius:50%;background:#1d0b2b;border:2px solid #22c55e;display:flex;align-items:center;justify-content:center;overflow:hidden"><svg width="30" height="36" style="margin-top:8px"><use href="#h-idle"/></svg></div>
+<div><div style="font-weight:800;font-size:15px">Ash</div><div class="glabel">Niveau 5</div></div>
+</div>
+<div style="display:flex;align-items:center;gap:6px;background:#150826;border:1px solid rgba(251,191,36,.4);border-radius:999px;padding:6px 12px"><svg width="15" height="15" style="color:#fbbf24"><use href="#ic-gem"/></svg><b style="font-size:13px;color:#fbbf24">230 XP</b></div>
+</div>
+<div class="gcard" style="margin-top:16px;text-align:center;background:linear-gradient(180deg,#1c0733,#12051f);padding:22px 16px">
+<svg width="92" height="112"><use href="#h-idle"/></svg>
+<div style="font-size:56px;font-weight:900;color:#22c55e;letter-spacing:-2px;line-height:1;margin-top:8px">12</div>
+<div style="font-weight:700;font-size:15px;margin-top:2px">jours sans vape</div>
+<div class="row" style="margin-top:16px;margin-bottom:6px"><span class="glabel">Niveau 5</span><span class="glabel" style="color:#fbbf24">230 / 400 XP</span></div>
+<div class="bar-xp"><i style="width:57%"></i></div>
+</div>
+<div class="grid2" style="margin-top:12px">
+<div class="gcard"><svg width="18" height="18" style="color:#fbbf24"><use href="#ic-coin"/></svg><div style="font-size:22px;font-weight:800;margin-top:8px">47 €</div><div class="glabel" style="margin-top:2px">économisés</div></div>
+<div class="gcard"><svg width="18" height="18" style="color:#22c55e"><use href="#ic-lungs"/></svg><div style="font-size:22px;font-weight:800;margin-top:8px">1 240</div><div class="glabel" style="margin-top:2px">bouffées évitées</div></div>
+</div>
+<div class="glabel" style="margin-top:18px">Jalons</div>
+<div style="display:flex;gap:8px;margin-top:8px">
+<div style="flex:1;text-align:center;background:#150826;border:1px solid #22c55e;border-radius:14px;padding:9px 0;font-size:12px;font-weight:800;color:#22c55e">24 h ✓</div>
+<div style="flex:1;text-align:center;background:#150826;border:1px solid #22c55e;border-radius:14px;padding:9px 0;font-size:12px;font-weight:800;color:#22c55e">3 j ✓</div>
+<div style="flex:1;text-align:center;background:#150826;border:1px solid #22c55e;border-radius:14px;padding:9px 0;font-size:12px;font-weight:800;color:#22c55e">7 j ✓</div>
+<div style="flex:1;text-align:center;background:#1d0b2b;border:1.5px solid #fbbf24;border-radius:14px;padding:9px 0;font-size:12px;font-weight:800;color:#fbbf24;box-shadow:0 0 14px rgba(251,191,36,.25)">14 j</div>
+<div style="flex:1;text-align:center;background:#150826;border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:9px 0;font-size:12px;font-weight:800;color:#5b4a75">30 j</div>
+</div>
+<div class="gcard row" style="margin-top:12px;padding:14px 16px">
+<div><div style="font-weight:800;font-size:14px">Comment tu te sens ?</div><div class="glabel" style="margin-top:3px">Humeur du jour</div></div>
+<div style="display:flex;gap:7px">
+<div style="width:30px;height:30px;border-radius:50%;background:#86efac"></div>
+<div style="width:30px;height:30px;border-radius:50%;background:#c4b5fd;border:2px solid #fff"></div>
+<div style="width:30px;height:30px;border-radius:50%;background:#fca5a5"></div>
+</div></div>
+<div class="gcard row" style="margin-top:12px;padding:14px 16px;border-color:rgba(251,191,36,.35)">
+<div><div style="font-weight:800;font-size:14px;color:#fbbf24">Bonus du jour · +10 XP</div><div class="glabel" style="margin-top:3px">Bois un grand verre d'eau</div></div>
+<div style="background:#fbbf24;color:#3b2000;font-weight:800;font-size:12px;border-radius:999px;padding:8px 14px">Fait !</div>
+</div>
+</div>
+<div class="tabbar">
+<div class="tab on"><svg><use href="#ic-home"/></svg>Accueil</div>
+<div class="tab"><svg><use href="#ic-swords"/></svg>Combat</div>
+<div class="tab"><svg><use href="#ic-user"/></svg>Profil</div>
+</div>
+<div class="hi hi-d"></div>
+</div><div class="flabel"><b>9 · Home — jour normal</b> — #08000f · 12 jours · XP 230/400 · 47 € / 1 240 bouffées · jalons · humeur · bonus</div></div>
+
+<!-- 10. Home scroll bas -->
+<div class="fw"><div class="frame game">
+<div class="sb sb-d"><b>9:41</b><svg width="62" height="14"><use href="#ic-sb"/></svg></div>
+<div class="gpad" style="position:absolute;inset:0;padding-top:60px;padding-bottom:100px">
+<div class="glabel">Tes défenses</div>
+<div style="display:flex;flex-direction:column;gap:10px;margin-top:10px">
+<div class="gcard row" style="padding:14px 16px"><div style="display:flex;align-items:center;gap:12px"><div style="width:40px;height:40px;border-radius:12px;background:rgba(59,130,246,.15);display:flex;align-items:center;justify-content:center"><svg width="20" height="20" style="color:#3b82f6"><use href="#ic-shield"/></svg></div><div><div style="font-weight:800;font-size:14px">Hydratation</div><div class="glabel" style="margin-top:2px">3 verres aujourd'hui</div></div></div><b style="color:#3b82f6;font-size:14px">+5 DÉF</b></div>
+<div class="gcard row" style="padding:14px 16px"><div style="display:flex;align-items:center;gap:12px"><div style="width:40px;height:40px;border-radius:12px;background:rgba(34,197,94,.15);display:flex;align-items:center;justify-content:center"><svg width="20" height="20" style="color:#22c55e"><use href="#ic-lungs"/></svg></div><div><div style="font-weight:800;font-size:14px">Respiration</div><div class="glabel" style="margin-top:2px">2 séances cette semaine</div></div></div><b style="color:#22c55e;font-size:14px">+8 DÉF</b></div>
+<div class="gcard row" style="padding:14px 16px;opacity:.55"><div style="display:flex;align-items:center;gap:12px"><div style="width:40px;height:40px;border-radius:12px;background:rgba(148,163,184,.12);display:flex;align-items:center;justify-content:center"><svg width="18" height="18" style="color:#8b7aa8"><use href="#ic-lock"/></svg></div><div><div style="font-weight:800;font-size:14px">Sommeil</div><div class="glabel" style="margin-top:2px">Se débloque au niveau 7</div></div></div><b style="color:#8b7aa8;font-size:14px">?</b></div>
+</div>
+<div class="gcard" style="margin-top:20px;padding:0;overflow:hidden;border-color:rgba(168,85,247,.35)">
+<div style="height:130px;position:relative;background:linear-gradient(180deg,#1c0733,#2d0a4e 60%,#0d3321)">
+<span class="st"></span>
+<svg style="position:absolute;left:24px;bottom:10px" width="64" height="78"><use href="#h-idle"/></svg>
+<svg style="position:absolute;right:22px;bottom:12px" width="72" height="72"><use href="#b-idle"/></svg>
+</div>
+<div style="padding:16px">
+<div style="font-weight:800;font-size:16px">Une envie ? Affronte-la.</div>
+<div class="glabel" style="margin-top:4px">Chaque combat gagné = XP + or</div>
+<button class="ck ck-g" style="width:100%;margin-top:14px;height:56px;font-size:16px;letter-spacing:1px">COMBATTRE</button>
+</div></div>
+</div>
+<div class="tabbar">
+<div class="tab on"><svg><use href="#ic-home"/></svg>Accueil</div>
+<div class="tab"><svg><use href="#ic-swords"/></svg>Combat</div>
+<div class="tab"><svg><use href="#ic-user"/></svg>Profil</div>
+</div>
+<div class="hi hi-d"></div>
+</div><div class="flabel"><b>10 · Home — scroll bas</b> — badges défense (+5/+8 DÉF, sommeil verrouillé) + CTA COMBATTRE</div></div>
+
+<!-- ============ COMBAT (11–16) ============ -->
+
+<!-- 11. Hub arène -->
+<div class="fw"><div class="frame game">
+<div class="sb sb-d"><b>9:41</b><svg width="62" height="14"><use href="#ic-sb"/></svg></div>
+<div class="gpad" style="position:absolute;inset:0;padding-top:64px;padding-bottom:100px">
+<div style="font-size:24px;font-weight:800;letter-spacing:-.4px">Affronte l'Envie</div>
+<div class="body" style="color:#8b7aa8;margin-top:6px">Transforme chaque envie en victoire.</div>
+<div class="arena" style="height:340px;margin-top:20px">
+<span class="st"></span><div class="ground"></div>
+<div style="position:absolute;top:16px;left:0;right:0;text-align:center;font-size:12px;font-weight:800;color:#e9d5ff;letter-spacing:2px;opacity:.8">ARÈNE DE NUIT</div>
+<div class="plinth" style="left:9%;bottom:28px;width:120px"></div>
+<div class="plinth" style="right:7%;bottom:32px;width:132px"></div>
+<svg style="position:absolute;left:8%;bottom:38px" width="112" height="136"><use href="#h-idle"/></svg>
+<svg style="position:absolute;right:6%;bottom:44px" width="128" height="128"><use href="#b-idle"/></svg>
+</div>
+<div style="display:flex;gap:10px;margin-top:14px">
+<div class="gcard" style="flex:1;text-align:center;padding:12px"><div style="font-size:20px;font-weight:800;color:#22c55e">8</div><div class="glabel">victoires</div></div>
+<div class="gcard" style="flex:1;text-align:center;padding:12px"><div style="font-size:20px;font-weight:800;color:#ef4444">2</div><div class="glabel">défaites</div></div>
+<div class="gcard" style="flex:1;text-align:center;padding:12px"><div style="font-size:20px;font-weight:800;color:#fbbf24">3</div><div class="glabel">série</div></div>
+</div>
+<button class="ck ck-g" style="width:100%;margin-top:18px;height:62px;font-size:18px;letter-spacing:2px">COMBATTRE</button>
+</div>
+<div class="tabbar">
+<div class="tab"><svg><use href="#ic-home"/></svg>Accueil</div>
+<div class="tab on"><svg><use href="#ic-swords"/></svg>Combat</div>
+<div class="tab"><svg><use href="#ic-user"/></svg>Profil</div>
+</div>
+<div class="hi hi-d"></div>
+</div><div class="flabel"><b>11 · Hub arène</b> — « Affronte l'Envie » · preview arène nuit · bouton 3D COMBATTRE #22c55e</div></div>
+
+<!-- 12. Combat — tour joueur -->
+<div class="fw"><div class="frame game">
+<div class="sb sb-d"><b>9:41</b><svg width="62" height="14"><use href="#ic-sb"/></svg></div>
+<div style="position:absolute;inset:0;padding:62px 20px 28px;display:flex;flex-direction:column;gap:12px">
+<div>
+<div class="row" style="margin-bottom:6px"><b style="font-size:14px;color:#e9d5ff">L'Envie · Nv 3</b><span class="glabel">62 / 80</span></div>
+<div class="bar"><i style="width:78%;background:linear-gradient(90deg,#7e22ce,#a855f7)"></i><span class="seg"></span></div>
+</div>
+<div class="arena" style="height:288px">
+<span class="st"></span><div class="ground"></div>
+<div class="plinth" style="left:7%;bottom:24px;width:122px"></div>
+<div class="plinth" style="right:5%;bottom:28px;width:134px"></div>
+<svg style="position:absolute;left:6%;bottom:34px" width="116" height="141"><use href="#h-idle"/></svg>
+<svg style="position:absolute;right:4%;bottom:40px" width="130" height="130"><use href="#b-idle"/></svg>
+</div>
+<div>
+<div class="row" style="margin-bottom:6px"><b style="font-size:14px;color:#bbf7d0">Ash · Nv 5</b><span class="glabel">PV 68 / 80</span></div>
+<div class="bar"><i style="width:8%;background:#3b82f6"></i><i style="width:77%;background:linear-gradient(90deg,#16a34a,#22c55e)"></i><span class="seg"></span></div>
+<div class="row" style="margin-top:8px;margin-bottom:5px"><span class="glabel" style="color:#fbbf24">Spécial</span><svg width="12" height="12" style="color:#8b7aa8"><use href="#ic-lock"/></svg></div>
+<div class="bar-xp"><i style="width:40%"></i></div>
+</div>
+<div class="msg">Que vas-tu faire ?</div>
+<div class="grid2" style="margin-top:2px">
+<button class="ck ck-g"><span class="badge">60 s</span><svg><use href="#ic-lungs"/></svg>Respirer</button>
+<button class="ck ck-b"><svg><use href="#ic-drop"/></svg>Eau</button>
+<button class="ck ck-gr"><svg><use href="#ic-pad"/></svg>Distraire</button>
+<button class="ck ck-o off"><span class="badge">7 jours</span><svg><use href="#ic-lock"/></svg>Spécial</button>
+</div>
+</div>
+<div class="hi hi-d"></div>
+</div><div class="flabel"><b>12 · Combat — tour joueur</b> — « Que vas-tu faire ? » · 4 boutons chunky 3D · Spécial verrouillé (7 jours) · segment DÉF bleu sur la barre PV</div></div>
+
+<!-- 13. Combat — attaque EAU (frame clé) -->
+<div class="fw"><div class="frame game">
+<div class="sb sb-d"><b>9:41</b><svg width="62" height="14"><use href="#ic-sb"/></svg></div>
+<div style="position:absolute;inset:0;padding:62px 20px 28px;display:flex;flex-direction:column;gap:12px">
+<div>
+<div class="row" style="margin-bottom:6px"><b style="font-size:14px;color:#e9d5ff">L'Envie · Nv 3</b><span class="glabel">49 / 80</span></div>
+<div class="bar"><i style="width:61%;background:linear-gradient(90deg,#7e22ce,#a855f7)"></i><i style="width:17%;background:rgba(233,213,255,.35)"></i><span class="seg"></span></div>
+</div>
+<div class="arena" style="height:288px">
+<span class="st"></span><div class="ground"></div>
+<div class="plinth" style="left:7%;bottom:24px;width:122px"></div>
+<div class="plinth" style="right:5%;bottom:28px;width:134px"></div>
+<svg style="position:absolute;left:5%;bottom:34px" width="124" height="141"><use href="#h-attack"/></svg>
+<!-- trajectoire gouttes héros → boss -->
+<span style="position:absolute;left:44%;bottom:150px;width:8px;height:8px;border-radius:50% 50% 50% 0;background:#60a5fa;transform:rotate(45deg)"></span>
+<span style="position:absolute;left:54%;bottom:166px;width:10px;height:10px;border-radius:50% 50% 50% 0;background:#93c5fd;transform:rotate(60deg)"></span>
+<span style="position:absolute;left:63%;bottom:172px;width:7px;height:7px;border-radius:50%;background:#bfdbfe"></span>
+<!-- impact SUR le boss -->
+<div class="hitglow" style="right:2%;bottom:26px;width:170px;height:150px;background:radial-gradient(circle,rgba(96,165,250,.55),rgba(96,165,250,0) 70%)"></div>
+<svg style="position:absolute;right:3.5%;bottom:38px;transform:rotate(-6deg)" width="130" height="130"><use href="#b-hurt"/></svg>
+<svg style="position:absolute;right:4%;bottom:60px;z-index:6" width="140" height="110" viewBox="0 0 140 110" fill="none">
+<path d="M70 58 C58 40 50 46 40 32 M70 58 C84 42 94 48 104 30 M70 58 C66 36 74 30 70 14 M70 58 C48 62 44 52 26 56 M70 58 C94 64 100 54 118 60" stroke="#60a5fa" stroke-width="5" stroke-linecap="round"/>
+<circle cx="34" cy="26" r="5" fill="#93c5fd"/><circle cx="110" cy="24" r="5" fill="#93c5fd"/><circle cx="70" cy="8" r="4" fill="#bfdbfe"/><circle cx="20" cy="58" r="4" fill="#93c5fd"/><circle cx="124" cy="62" r="4" fill="#bfdbfe"/>
+</svg>
+<div class="dmg" style="right:14%;top:22px;background:#3b82f6;color:#fff">−13</div>
+<!-- annotation spec -->
+<svg style="position:absolute;left:26%;top:34px;z-index:40" width="150" height="70" viewBox="0 0 150 70" fill="none"><defs><marker id="ah1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 Z" fill="#ff4d4d"/></marker></defs><path d="M6 60 C50 14 96 12 138 30" stroke="#ff4d4d" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ah1)"/></svg>
+<div class="anno" style="left:20%;top:16px">effet sur cible → boss</div>
+</div>
+<div>
+<div class="row" style="margin-bottom:6px"><b style="font-size:14px;color:#bbf7d0">Ash · Nv 5</b><span class="glabel">PV 68 / 80</span></div>
+<div class="bar"><i style="width:8%;background:#3b82f6"></i><i style="width:77%;background:linear-gradient(90deg,#16a34a,#22c55e)"></i><span class="seg"></span></div>
+<div class="row" style="margin-top:8px;margin-bottom:5px"><span class="glabel" style="color:#fbbf24">Spécial</span><span class="glabel" style="color:#fbbf24">55 %</span></div>
+<div class="bar-xp"><i style="width:55%"></i></div>
+</div>
+<div class="msg">Tu utilises <span style="color:#60a5fa">Eau</span> ! L'Envie subit <b style="color:#60a5fa">13 dégâts</b> !</div>
+<div class="grid2" style="margin-top:2px">
+<button class="ck ck-g off"><span class="badge">60 s</span><svg><use href="#ic-lungs"/></svg>Respirer</button>
+<button class="ck ck-b"><svg><use href="#ic-drop"/></svg>Eau</button>
+<button class="ck ck-gr off"><svg><use href="#ic-pad"/></svg>Distraire</button>
+<button class="ck ck-o off"><span class="badge">7 jours</span><svg><use href="#ic-lock"/></svg>Spécial</button>
+</div>
+</div>
+<div class="hi hi-d"></div>
+</div><div class="flabel"><b>13 · Combat — attaque EAU (frame clé)</b> — splash bleu + ovale lumineux SUR le boss, chip −13 au-dessus du boss, barre boss 62→49, pose attack héros / hurt boss</div></div>
+
+<!-- 14. Combat — riposte du boss (frame clé) -->
+<div class="fw"><div class="frame game">
+<div class="sb sb-d"><b>9:41</b><svg width="62" height="14"><use href="#ic-sb"/></svg></div>
+<div style="position:absolute;inset:0;padding:62px 20px 28px;display:flex;flex-direction:column;gap:12px">
+<div>
+<div class="row" style="margin-bottom:6px"><b style="font-size:14px;color:#e9d5ff">L'Envie · Nv 3</b><span class="glabel">49 / 80</span></div>
+<div class="bar"><i style="width:61%;background:linear-gradient(90deg,#7e22ce,#a855f7)"></i><span class="seg"></span></div>
+</div>
+<div class="arena" style="height:288px">
+<span class="st"></span><div class="ground"></div>
+<div class="plinth" style="left:7%;bottom:24px;width:122px"></div>
+<div class="plinth" style="right:8%;bottom:28px;width:134px"></div>
+<!-- boss en attaque, penché vers la gauche -->
+<svg style="position:absolute;right:6%;bottom:40px" width="152" height="130"><use href="#b-attack"/></svg>
+<!-- cône de fumée boss → joueur -->
+<div style="position:absolute;left:16%;bottom:52px;width:200px;height:110px;background:linear-gradient(255deg,rgba(168,85,247,.75),rgba(249,115,22,.45) 55%,transparent);border-radius:60px;transform:rotate(-8deg);filter:blur(2px);z-index:4"></div>
+<span style="position:absolute;left:22%;bottom:130px;width:26px;height:26px;border-radius:50%;background:rgba(168,85,247,.6);filter:blur(1px);z-index:4"></span>
+<span style="position:absolute;left:30%;bottom:96px;width:20px;height:20px;border-radius:50%;background:rgba(249,115,22,.55);filter:blur(1px);z-index:4"></span>
+<span style="position:absolute;left:14%;bottom:88px;width:16px;height:16px;border-radius:50%;background:rgba(192,132,252,.6);z-index:4"></span>
+<!-- lignes de vitesse vers la gauche -->
+<svg style="position:absolute;left:34%;bottom:120px;z-index:4" width="120" height="50" viewBox="0 0 120 50"><path d="M118 8 L46 14 M116 26 L30 30 M118 44 L54 44" stroke="rgba(255,255,255,.5)" stroke-width="3" stroke-linecap="round"/></svg>
+<!-- impact SUR le joueur -->
+<div class="hitglow" style="left:2%;bottom:22px;width:160px;height:150px;background:radial-gradient(circle,rgba(239,68,68,.5),rgba(239,68,68,0) 70%)"></div>
+<svg style="position:absolute;left:5%;bottom:32px;transform:translateX(-6px)" width="118" height="143"><use href="#h-hurt"/></svg>
+<div class="dmg" style="left:12%;top:26px;background:#ef4444;color:#fff">−11</div>
+<!-- annotation spec -->
+<svg style="position:absolute;left:30%;top:30px;z-index:40" width="150" height="70" viewBox="0 0 150 70" fill="none"><defs><marker id="ah2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 Z" fill="#ff4d4d"/></marker></defs><path d="M142 58 C100 12 54 12 10 32" stroke="#ff4d4d" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ah2)"/></svg>
+<div class="anno" style="right:16%;top:14px">effet sur cible → joueur</div>
+</div>
+<div>
+<div class="row" style="margin-bottom:6px"><b style="font-size:14px;color:#bbf7d0">Ash · Nv 5</b><span class="glabel" style="color:#fca5a5">PV 57 / 80</span></div>
+<div class="bar"><i style="width:71%;background:linear-gradient(90deg,#16a34a,#22c55e)"></i><i style="width:14%;background:rgba(239,68,68,.4)"></i><span class="seg"></span></div>
+<div class="row" style="margin-top:8px;margin-bottom:5px"><span class="glabel" style="color:#fbbf24">Spécial</span><span class="glabel" style="color:#fbbf24">55 %</span></div>
+<div class="bar-xp"><i style="width:55%"></i></div>
+</div>
+<div class="msg">L'Envie utilise <span style="color:#c084fc">Nuage de doute</span> ! Tu subis <b style="color:#ef4444">11 dégâts</b> !</div>
+<div class="grid2" style="margin-top:2px">
+<button class="ck ck-g off"><span class="badge">60 s</span><svg><use href="#ic-lungs"/></svg>Respirer</button>
+<button class="ck ck-b off"><svg><use href="#ic-drop"/></svg>Eau</button>
+<button class="ck ck-gr off"><svg><use href="#ic-pad"/></svg>Distraire</button>
+<button class="ck ck-o off"><span class="badge">7 jours</span><svg><use href="#ic-lock"/></svg>Spécial</button>
+</div>
+</div>
+<div class="hi hi-d"></div>
+</div><div class="flabel"><b>14 · Combat — riposte boss (frame clé)</b> — fumée violette/orange dirigée VERS le joueur, chip rouge −11 sur le héros, pose hurt + shake, PV 68→57</div></div>
+
+<!-- 15. Combat — respiration -->
+<div class="fw"><div class="frame game">
+<div class="sb sb-d"><b>9:41</b><svg width="62" height="14"><use href="#ic-sb"/></svg></div>
+<div style="position:absolute;inset:0;padding:62px 20px 28px;display:flex;flex-direction:column;gap:12px">
+<div>
+<div class="row" style="margin-bottom:6px"><b style="font-size:14px;color:#e9d5ff">L'Envie · Nv 3</b><span class="glabel">49 / 80</span></div>
+<div class="bar"><i style="width:61%;background:linear-gradient(90deg,#7e22ce,#a855f7)"></i><span class="seg"></span></div>
+</div>
+<div class="arena" style="height:288px">
+<span class="st"></span><div class="ground"></div>
+<div class="plinth" style="left:7%;bottom:24px;width:122px"></div>
+<div class="plinth" style="right:5%;bottom:28px;width:134px"></div>
+<!-- anneaux verts autour du héros (pas de dégât boss) -->
+<div style="position:absolute;left:-4%;bottom:8px;width:210px;height:210px;border:2.5px solid rgba(34,197,94,.6);border-radius:50%;z-index:3"></div>
+<div style="position:absolute;left:1%;bottom:28px;width:170px;height:170px;border:2.5px solid rgba(34,197,94,.4);border-radius:50%;z-index:3"></div>
+<div style="position:absolute;left:6%;bottom:48px;width:130px;height:130px;border:2.5px solid rgba(34,197,94,.25);border-radius:50%;z-index:3"></div>
+<svg style="position:absolute;left:6%;bottom:34px;z-index:4" width="116" height="141"><use href="#h-breathe"/></svg>
+<svg style="position:absolute;right:4%;bottom:40px;opacity:.9" width="130" height="130"><use href="#b-idle"/></svg>
+<!-- timer circulaire -->
+<div style="position:absolute;top:16px;right:16px;z-index:6;text-align:center">
+<svg width="66" height="66" viewBox="0 0 66 66"><circle cx="33" cy="33" r="28" stroke="rgba(255,255,255,.15)" stroke-width="6" fill="rgba(8,0,15,.55)"/><circle cx="33" cy="33" r="28" stroke="#22c55e" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="176" stroke-dashoffset="53" transform="rotate(-90 33 33)"/><text x="33" y="38" text-anchor="middle" font-family="Nunito, sans-serif" font-size="15" font-weight="800" fill="#fff">42 s</text></svg>
+<div class="glabel" style="margin-top:4px;color:#bbf7d0">Cycle 2 / 3</div>
+</div>
+</div>
+<div>
+<div class="row" style="margin-bottom:6px"><b style="font-size:14px;color:#bbf7d0">Ash · Nv 5</b><span class="glabel">PV 57 / 80</span></div>
+<div class="bar"><i style="width:71%;background:linear-gradient(90deg,#16a34a,#22c55e)"></i><span class="seg"></span></div>
+<div class="row" style="margin-top:8px;margin-bottom:5px"><span class="glabel" style="color:#fbbf24">Spécial</span><span class="glabel" style="color:#fbbf24">55 %</span></div>
+<div class="bar-xp"><i style="width:55%"></i></div>
+</div>
+<div class="msg">Inspire… expire. <span style="color:#22c55e">Tiens bon, l'Envie faiblit.</span></div>
+<div class="grid2" style="margin-top:2px">
+<button class="ck ck-g off"><span class="badge">60 s</span><svg><use href="#ic-lungs"/></svg>Respirer</button>
+<button class="ck ck-b off"><svg><use href="#ic-drop"/></svg>Eau</button>
+<button class="ck ck-gr off"><svg><use href="#ic-pad"/></svg>Distraire</button>
+<button class="ck ck-o off"><span class="badge">7 jours</span><svg><use href="#ic-lock"/></svg>Spécial</button>
+</div>
+</div>
+<div class="hi hi-d"></div>
+</div><div class="flabel"><b>15 · Combat — respiration</b> — anneaux verts autour du héros, timer circulaire 42 s · Cycle 2/3, boutons désactivés</div></div>
+
+<!-- 16. Victoire -->
+<div class="fw"><div class="frame game">
+<div class="sb sb-d"><b>9:41</b><svg width="62" height="14"><use href="#ic-sb"/></svg></div>
+<div style="position:absolute;inset:0;padding:62px 20px 40px;display:flex;flex-direction:column;gap:16px">
+<div class="arena" style="height:420px;margin-top:8px">
+<span class="st"></span><div class="ground"></div>
+<span style="position:absolute;top:70px;left:40px;width:8px;height:8px;background:#fbbf24;border-radius:50%"></span>
+<span style="position:absolute;top:96px;right:52px;width:7px;height:7px;background:#22c55e;border-radius:2px;transform:rotate(30deg)"></span>
+<span style="position:absolute;top:130px;left:84px;width:6px;height:6px;background:#c084fc;border-radius:50%"></span>
+<span style="position:absolute;top:88px;left:170px;width:7px;height:7px;background:#ef4444;border-radius:2px;transform:rotate(-20deg)"></span>
+<span style="position:absolute;top:150px;right:96px;width:6px;height:6px;background:#fbbf24;border-radius:2px;transform:rotate(45deg)"></span>
+<!-- boss vaincu qui se dissipe -->
+<span style="position:absolute;right:14%;bottom:56px;width:30px;height:30px;border-radius:50%;background:rgba(168,85,247,.35);filter:blur(1px)"></span>
+<span style="position:absolute;right:9%;bottom:92px;width:20px;height:20px;border-radius:50%;background:rgba(168,85,247,.25);filter:blur(1px)"></span>
+<span style="position:absolute;right:19%;bottom:110px;width:12px;height:12px;border-radius:50%;background:rgba(192,132,252,.3)"></span>
+<div class="plinth" style="left:50%;transform:translateX(-50%);bottom:40px;width:150px"></div>
+<svg style="position:absolute;left:50%;transform:translateX(-50%);bottom:52px" width="140" height="175"><use href="#h-victory"/></svg>
+<div style="position:absolute;top:34px;left:50%;transform:translateX(-50%);background:linear-gradient(180deg,#fcd34d,#fbbf24);color:#3b2000;font-weight:900;font-size:26px;letter-spacing:1px;padding:10px 34px;border-radius:999px;box-shadow:0 8px 24px rgba(251,191,36,.4)">Victoire !</div>
+</div>
+<div class="gcard row" style="padding:16px 20px;border-color:rgba(251,191,36,.35)">
+<div style="display:flex;align-items:center;gap:8px"><svg width="18" height="18" style="color:#fbbf24"><use href="#ic-gem"/></svg><b style="font-size:17px;color:#fbbf24">+45 XP</b></div>
+<div style="display:flex;align-items:center;gap:8px"><svg width="18" height="18" style="color:#fbbf24"><use href="#ic-coin"/></svg><b style="font-size:17px;color:#fbbf24">+20 or</b></div>
+<b style="font-size:13px;color:#22c55e">Série ×4</b>
+</div>
+<div class="msg" style="text-align:center">L'Envie bat en retraite. Tu es plus fort qu'elle.</div>
+<button class="ck ck-g" style="width:100%;height:58px;font-size:16px;letter-spacing:1px">Continuer</button>
+</div>
+<div class="hi hi-d"></div>
+</div><div class="flabel"><b>16 · Victoire</b> — héros pose victory, bannière or « Victoire ! », +45 XP · +20 or, « Continuer »</div></div>
+<!-- ============ PROFIL & SECONDAIRES (17–20) ============ -->
+
+<!-- 17. Profil -->
+<div class="fw"><div class="frame game">
+<div class="sb sb-d"><b>9:41</b><svg width="62" height="14"><use href="#ic-sb"/></svg></div>
+<div class="gpad" style="position:absolute;inset:0;padding-top:64px;padding-bottom:100px">
+<div style="text-align:center">
+<div style="width:96px;height:96px;border-radius:50%;background:#1d0b2b;border:3px solid #22c55e;margin:0 auto;display:flex;align-items:flex-end;justify-content:center;overflow:hidden"><svg width="66" height="80"><use href="#h-idle"/></svg></div>
+<div style="font-size:22px;font-weight:800;margin-top:12px">Ash</div>
+<div class="glabel" style="margin-top:4px">Héros niveau 5</div>
+<div class="row" style="margin-top:16px;margin-bottom:6px"><span class="glabel">Niveau 5</span><span class="glabel" style="color:#fbbf24">230 / 400 XP</span></div>
+<div class="bar-xp"><i style="width:57%"></i></div>
+</div>
+<div class="grid2" style="margin-top:18px">
+<div class="gcard" style="text-align:center;padding:14px"><div style="font-size:24px;font-weight:800;color:#22c55e">12</div><div class="glabel">jours sans vape</div></div>
+<div class="gcard" style="text-align:center;padding:14px"><div style="font-size:24px;font-weight:800">8</div><div class="glabel">combats gagnés</div></div>
+<div class="gcard" style="text-align:center;padding:14px"><div style="font-size:24px;font-weight:800;color:#fbbf24">3</div><div class="glabel">série en cours</div></div>
+<div class="gcard" style="text-align:center;padding:14px"><div style="font-size:24px;font-weight:800;color:#a855f7">6</div><div class="glabel">badges</div></div>
+</div>
+<div class="glabel" style="margin-top:18px">Badges</div>
+<div style="display:flex;gap:10px;margin-top:10px;justify-content:space-between">
+<div class="hex" style="background:linear-gradient(180deg,#fcd34d,#f59e0b)"><svg width="22" height="22" style="color:#7c4a03"><use href="#ic-crown"/></svg></div>
+<div class="hex" style="background:linear-gradient(180deg,#4ade80,#16a34a)"><svg width="22" height="22" style="color:#052e16"><use href="#ic-lungs"/></svg></div>
+<div class="hex" style="background:linear-gradient(180deg,#93c5fd,#2563eb)"><svg width="20" height="20" style="color:#0b2a6b"><use href="#ic-drop"/></svg></div>
+<div class="hex" style="background:linear-gradient(180deg,#d8b4fe,#9333ea)"><svg width="20" height="20" style="color:#3b0764"><use href="#ic-swords"/></svg></div>
+<div class="hex" style="background:#1d0b2b;border:1px solid rgba(255,255,255,.1)"><svg width="18" height="18" style="color:#5b4a75"><use href="#ic-lock"/></svg></div>
+<div class="hex" style="background:#1d0b2b"><svg width="18" height="18" style="color:#5b4a75"><use href="#ic-lock"/></svg></div>
+</div>
+<button class="ck" style="width:100%;margin-top:20px;height:56px;font-size:15px;background:linear-gradient(180deg,#9333ea,#7e22ce);box-shadow:0 5px 0 #581c87">Une envie, là ? Combats-la</button>
+</div>
+<div class="tabbar">
+<div class="tab"><svg><use href="#ic-home"/></svg>Accueil</div>
+<div class="tab"><svg><use href="#ic-swords"/></svg>Combat</div>
+<div class="tab on"><svg><use href="#ic-user"/></svg>Profil</div>
+</div>
+<div class="hi hi-d"></div>
+</div><div class="flabel"><b>17 · Profil</b> — avatar, niveau/XP, grille stats, badges hex (4 débloqués / 2 verrouillés), bouton craving</div></div>
+
+<!-- 18. Mood -->
+<div class="fw"><div class="frame game">
+<div class="sb sb-d"><b>9:41</b><svg width="62" height="14"><use href="#ic-sb"/></svg></div>
+<div class="gpad" style="position:absolute;inset:0;padding-top:64px">
+<div style="font-size:22px;font-weight:800;letter-spacing:-.4px">Ton humeur cette semaine</div>
+<div class="body" style="color:#8b7aa8;margin-top:6px">Les envies baissent quand ton humeur remonte.</div>
+<div class="gcard" style="margin-top:20px;padding:20px 14px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;height:150px">
+<div style="text-align:center"><div style="width:30px;height:60px;border-radius:999px;background:#86efac;margin:0 auto"></div><div class="glabel" style="margin-top:8px">L</div></div>
+<div style="text-align:center"><div style="width:30px;height:96px;border-radius:999px;background:#6ee7b7;margin:0 auto"></div><div class="glabel" style="margin-top:8px">M</div></div>
+<div style="text-align:center"><div style="width:30px;height:46px;border-radius:999px;background:#fca5a5;margin:0 auto"></div><div class="glabel" style="margin-top:8px">M</div></div>
+<div style="text-align:center"><div style="width:30px;height:76px;border-radius:999px;background:#c4b5fd;margin:0 auto"></div><div class="glabel" style="margin-top:8px">J</div></div>
+<div style="text-align:center"><div style="width:30px;height:110px;border-radius:999px;background:#86efac;margin:0 auto"></div><div class="glabel" style="margin-top:8px">V</div></div>
+<div style="text-align:center"><div style="width:30px;height:126px;border-radius:999px;background:#5eead4;margin:0 auto"></div><div class="glabel" style="margin-top:8px">S</div></div>
+<div style="text-align:center"><div style="width:30px;height:34px;border-radius:999px;background:#2a1a3f;border:1.5px dashed #5b4a75;margin:0 auto"></div><div class="glabel" style="margin-top:8px;color:#fff">D</div></div>
+</div></div>
+<div class="glabel" style="margin-top:22px">Et aujourd'hui ?</div>
+<div style="display:flex;justify-content:space-between;margin-top:12px">
+<div style="width:54px;height:54px;border-radius:50%;background:#fca5a5;display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24"><circle cx="8.5" cy="10" r="1.6" fill="#7f1d1d"/><circle cx="15.5" cy="10" r="1.6" fill="#7f1d1d"/><path d="M8 16.5 Q12 13.5 16 16.5" stroke="#7f1d1d" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></div>
+<div style="width:54px;height:54px;border-radius:50%;background:#fdba74;display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24"><circle cx="8.5" cy="10" r="1.6" fill="#7c2d12"/><circle cx="15.5" cy="10" r="1.6" fill="#7c2d12"/><path d="M8 15.5 h8" stroke="#7c2d12" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+<div style="width:54px;height:54px;border-radius:50%;background:#c4b5fd;display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24"><circle cx="8.5" cy="10" r="1.6" fill="#4c1d95"/><circle cx="15.5" cy="10" r="1.6" fill="#4c1d95"/><path d="M9 15.5 Q12 17 15 15.5" stroke="#4c1d95" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></div>
+<div style="width:54px;height:54px;border-radius:50%;background:#86efac;border:3px solid #fff;display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24"><circle cx="8.5" cy="10" r="1.6" fill="#14532d"/><circle cx="15.5" cy="10" r="1.6" fill="#14532d"/><path d="M8 14.5 Q12 18.5 16 14.5" stroke="#14532d" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></div>
+<div style="width:54px;height:54px;border-radius:50%;background:#5eead4;display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M7 9 Q8.5 7.5 10 9M14 9 Q15.5 7.5 17 9" stroke="#134e4a" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M7.5 14 Q12 19.5 16.5 14" stroke="#134e4a" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></div>
+</div>
+<div style="position:absolute;left:20px;right:20px;bottom:44px"><button class="ck ck-g" style="width:100%;height:56px;font-size:15px">Enregistrer mon humeur</button></div>
+</div>
+<div class="hi hi-d"></div>
+</div><div class="flabel"><b>18 · Mood</b> — semaine L→D en couleurs douces + sélecteur du jour, « Enregistrer mon humeur »</div></div>
+
+<!-- 19. Settings -->
+<div class="fw"><div class="frame game">
+<div class="sb sb-d"><b>9:41</b><svg width="62" height="14"><use href="#ic-sb"/></svg></div>
+<div class="gpad" style="position:absolute;inset:0;padding-top:64px">
+<div style="font-size:22px;font-weight:800;letter-spacing:-.4px">Réglages</div>
+<div class="gcard" style="margin-top:20px;padding:4px 16px">
+<div class="setrow">Notifications<div class="tog on"><i></i></div></div>
+<div class="setrow">Rappel quotidien<span class="glabel" style="text-transform:none;font-size:14px">20:00 ›</span></div>
+<div class="setrow">Son &amp; vibrations<div class="tog on"><i></i></div></div>
+<div class="setrow" style="border-bottom:none">Mode discret<div class="tog offt"><i></i></div></div>
+</div>
+<div class="gcard" style="margin-top:14px;padding:4px 16px">
+<div class="setrow">Compte<span class="glabel" style="text-transform:none;font-size:14px">›</span></div>
+<div class="setrow">Confidentialité &amp; données<span class="glabel" style="text-transform:none;font-size:14px">›</span></div>
+<div class="setrow" style="border-bottom:none">Aide &amp; contact<span class="glabel" style="text-transform:none;font-size:14px">›</span></div>
+</div>
+<div class="gcard" style="margin-top:14px;padding:4px 16px">
+<div class="setrow" style="border-bottom:none;color:#ef4444;font-weight:700">Se déconnecter</div>
+</div>
+<div class="glabel" style="text-align:center;margin-top:20px;text-transform:none">AshHero v1.0.0</div>
+</div>
+<div class="hi hi-d"></div>
+</div><div class="flabel"><b>19 · Settings</b> — liste sobre : notifications, rappel 20:00, son, compte, confidentialité, déconnexion</div></div>
+
+<!-- 20. Paywall -->
+<div class="fw"><div class="frame game">
+<div class="sb sb-d"><b>9:41</b><svg width="62" height="14"><use href="#ic-sb"/></svg></div>
+<div style="position:absolute;inset:0;background:radial-gradient(circle at 30% 20%,rgba(168,85,247,.28),transparent 55%),radial-gradient(circle at 75% 70%,rgba(34,197,94,.16),transparent 50%),rgba(8,0,15,.9)"></div>
+<div style="position:absolute;left:22px;right:22px;top:50%;transform:translateY(-50%);background:#150826;border:1px solid rgba(251,191,36,.35);border-radius:28px;padding:28px 22px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.7)">
+<div style="position:absolute;top:16px;right:18px;color:#8b7aa8;font-size:18px;font-weight:700">✕</div>
+<svg width="44" height="44" style="color:#fbbf24"><use href="#ic-crown"/></svg>
+<div style="font-size:22px;font-weight:800;margin-top:10px">AshHero <span style="color:#fbbf24">Premium</span></div>
+<div class="body" style="color:#8b7aa8;margin-top:6px">Donne à ton héros toutes ses armes.</div>
+<div style="text-align:left;margin-top:20px;display:flex;flex-direction:column;gap:12px;font-size:14px;font-weight:700">
+<div style="display:flex;gap:10px;align-items:center"><span style="color:#22c55e">✓</span>Attaques spéciales illimitées</div>
+<div style="display:flex;gap:10px;align-items:center"><span style="color:#22c55e">✓</span>Statistiques &amp; tendances avancées</div>
+<div style="display:flex;gap:10px;align-items:center"><span style="color:#22c55e">✓</span>Arènes &amp; boss exclusifs</div>
+<div style="display:flex;gap:10px;align-items:center"><span style="color:#22c55e">✓</span>Sauvegarde cloud de ta progression</div>
+</div>
+<div style="display:flex;gap:10px;margin-top:22px">
+<div style="flex:1;border:1.5px solid rgba(255,255,255,.15);border-radius:16px;padding:12px"><div style="font-weight:800;font-size:15px">4,99 €</div><div class="glabel">/ mois</div></div>
+<div style="flex:1;border:2px solid #fbbf24;border-radius:16px;padding:12px;position:relative;background:rgba(251,191,36,.08)"><div style="position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:#fbbf24;color:#3b2000;font-size:9px;font-weight:900;padding:2px 8px;border-radius:999px">−40 %</div><div style="font-weight:800;font-size:15px">35,99 €</div><div class="glabel">/ an</div></div>
+</div>
+<button class="ck ck-o" style="width:100%;margin-top:18px;height:56px;font-size:15px">Débloquer Premium</button>
+<div class="glabel" style="margin-top:12px;text-transform:none">Restaurer mes achats · Résiliable à tout moment</div>
+</div>
+<div class="hi hi-d"></div>
+</div><div class="flabel"><b>20 · Paywall</b> — modal premium sur fond assombri, CTA or « Débloquer Premium », 4,99 €/mois · 35,99 €/an</div></div>
+
+<!-- ============ ÉTATS SYSTÈME (21–22) ============ -->
+
+<!-- 21. Défaite combat -->
+<div class="fw"><div class="frame game">
+<div class="sb sb-d"><b>9:41</b><svg width="62" height="14"><use href="#ic-sb"/></svg></div>
+<div style="position:absolute;inset:0;padding:62px 20px 44px;display:flex;flex-direction:column;gap:16px">
+<div class="arena" style="height:400px;margin-top:8px;background:linear-gradient(180deg,#1a0410 0%,#2d0a2e 50%,#1a0d10 100%)">
+<span class="st" style="opacity:.4"></span>
+<div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 90%,rgba(239,68,68,.18),transparent 60%)"></div>
+<svg style="position:absolute;right:6%;bottom:44px" width="140" height="140"><use href="#b-idle"/></svg>
+<div class="plinth" style="left:8%;bottom:34px;width:150px"></div>
+<svg style="position:absolute;left:6%;bottom:40px" width="150" height="112"><use href="#h-death"/></svg>
+<div style="position:absolute;top:38px;left:50%;transform:translateX(-50%);background:#1d0b2b;border:1.5px solid rgba(239,68,68,.5);color:#fca5a5;font-weight:900;font-size:24px;letter-spacing:1px;padding:10px 32px;border-radius:999px">Défaite…</div>
+</div>
+<div class="msg" style="text-align:center">L'Envie l'emporte <b>cette fois</b>. Un combat perdu n'efface pas tes 12 jours, héros.</div>
+<button class="ck ck-g" style="width:100%;height:58px;font-size:16px;letter-spacing:1px">Réessayer</button>
+<button class="btn" style="background:transparent;border:1.5px solid rgba(255,255,255,.2);color:#e9d5ff;height:52px">Retour à l'accueil</button>
+</div>
+<div class="hi hi-d"></div>
+</div><div class="flabel"><b>21 · Défaite combat</b> — héros pose death, vignette rouge, « Réessayer » / « Retour à l'accueil »</div></div>
+
+<!-- 22. Chargement -->
+<div class="fw"><div class="frame game">
+<div class="sb sb-d"><b>9:41</b><svg width="62" height="14"><use href="#ic-sb"/></svg></div>
+<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px">
+<div class="logo" style="color:#9B87F5;font-size:24px">ashhero</div>
+<div class="spin"></div>
+<div class="glabel" style="text-transform:none">Chargement…</div>
+</div>
+<div class="hi hi-d"></div>
+</div><div class="flabel"><b>22 · Chargement</b> — fond #08000f minimal, spinner violet discret</div></div>
+
+</body>
+</html>
