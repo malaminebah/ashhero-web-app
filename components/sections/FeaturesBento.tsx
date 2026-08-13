@@ -1,7 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Boss, Icon } from "@/components/sprites/Sprite";
+import Image from "next/image";
+import { Icon } from "@/components/sprites/Sprite";
 import { SplitText } from "@/components/ui/SplitText";
 import { TiltCard } from "@/components/ui/TiltCard";
 import { XpBar } from "@/components/ui/SegmentedBar";
@@ -37,13 +38,13 @@ export function FeaturesBento() {
   const { t } = useI18n();
   const f = t.featuresBento;
   return (
-    <section className="bg-section-cream px-6 py-24 text-fg md:py-32">
+    <section className="bg-section-cream px-6 py-14 text-fg md:py-20">
       <div className="mx-auto max-w-6xl">
         <SplitText
           text={f.title}
           className="text-balance text-center text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl lg:text-5xl"
         />
-        <p className="mx-auto mt-5 max-w-xl text-center text-lg leading-relaxed text-game-label">
+        <p className="mx-auto mt-4 max-w-xl text-center text-base font-normal leading-relaxed text-game-label">
           {f.subtitle}
         </p>
 
@@ -59,23 +60,23 @@ export function FeaturesBento() {
                   {f.stats.label}
                 </span>
                 <div className="mt-4 flex items-end gap-3">
-                  <span className="text-7xl font-black leading-none tracking-[-2px] text-hp-dark">12</span>
+                  <span className="text-7xl font-black leading-none tracking-[-2px] text-hp-dark">20</span>
                   <span className="pb-1 text-[15px] font-bold">{f.stats.unit}</span>
                 </div>
                 <div className="mt-6 flex items-center justify-between">
                   <span className="text-[11px] font-bold uppercase tracking-[.6px] text-game-label">{f.stats.level}</span>
                   <span className="text-[11px] font-bold uppercase tracking-[.6px] text-gold-shadow">{f.stats.xp}</span>
                 </div>
-                <XpBar width="57%" className="mt-2" />
+                <XpBar width="87%" className="mt-2" />
                 <div className="mt-6 grid grid-cols-2 gap-3">
                   <div className="rounded-card bg-game-card p-4" style={cardBorder}>
                     <Icon name="coin" size={18} className="text-gold-shadow" />
-                    <div className="mt-2 text-[22px] font-extrabold">47 €</div>
+                    <div className="mt-2 text-[22px] font-extrabold">22 €</div>
                     <div className="text-[11px] font-bold uppercase tracking-[.6px] text-game-label">{f.stats.savedLabel}</div>
                   </div>
                   <div className="rounded-card bg-game-card p-4" style={cardBorder}>
                     <Icon name="lungs" size={18} className="text-hp-dark" />
-                    <div className="mt-2 text-[22px] font-extrabold">1 240</div>
+                    <div className="mt-2 text-[22px] font-extrabold">2 400</div>
                     <div className="text-[11px] font-bold uppercase tracking-[.6px] text-game-label">
                       {f.stats.puffsLabel}
                     </div>
@@ -162,15 +163,14 @@ export function FeaturesBento() {
           <motion.div {...fadeUp} className="md:col-span-7">
             <TiltCard className="h-full">
               <div className="flex h-full flex-col overflow-hidden rounded-card bg-game-card" style={cardBorder}>
-                <div className="arena-gradient relative min-h-[180px] flex-1">
-                  <span className="arena-stars" aria-hidden />
-                  <div className="arena-ground absolute inset-x-0 bottom-0 h-16" aria-hidden />
-                  <div className="absolute bottom-5 right-8">
-                    <Boss pose="idle" width={110} height={110} label={f.arenas.arenaLabel} />
-                  </div>
-                  <div className="absolute left-6 top-5 text-[12px] font-extrabold uppercase tracking-[2px] text-boss-pale opacity-80">
-                    {f.arenas.arenaLabel}
-                  </div>
+                <div className="relative min-h-[220px] flex-1 overflow-hidden">
+                  <Image
+                    src="/screens/combat-lobby.png"
+                    alt={f.arenas.arenaLabel}
+                    fill
+                    sizes="(max-width:768px) 100vw, 50vw"
+                    className="object-cover object-top"
+                  />
                 </div>
                 <div className="p-6">
                   <h3 className="text-xl font-extrabold">{f.arenas.title}</h3>

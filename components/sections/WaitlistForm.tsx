@@ -3,14 +3,9 @@
 import { useState } from "react";
 import { ChunkyButton } from "@/components/ui/ChunkyButton";
 import { useI18n } from "@/lib/lang-context";
+import { isValidEmail } from "@/lib/email";
 
 type Status = "idle" | "sending" | "success" | "error";
-
-const formspreeId = process.env.NEXT_PUBLIC_FORMSPREE_ID;
-
-function isValidEmail(value: string): boolean {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value.trim());
-}
 
 export function WaitlistForm() {
   const [email, setEmail] = useState("");
@@ -27,23 +22,14 @@ export function WaitlistForm() {
     }
     setFieldError(null);
 
-    if (!formspreeId) {
-      setStatus("error");
-      return;
-    }
-
     const gotcha = new FormData(e.currentTarget).get("_gotcha");
-    if (typeof gotcha === "string" && gotcha.length > 0) {
-      setStatus("success");
-      return;
-    }
 
     setStatus("sending");
     try {
-      const res = await fetch(`https://formspree.io/f/${formspreeId}`, {
+      const res = await fetch("/api/waitlist", {
         method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ email: email.trim() }),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: email.trim(), _gotcha: gotcha }),
       });
       setStatus(res.ok ? "success" : "error");
     } catch {
@@ -96,7 +82,7 @@ export function WaitlistForm() {
       )}
       {status === "error" && (
         <p className="text-center text-sm font-bold text-danger" role="alert">
-          {formspreeId ? w.sendError : w.notReady}
+          {w.sendError}
         </p>
       )}
     </form>

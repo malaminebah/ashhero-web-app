@@ -2,15 +2,15 @@ import type { Metadata } from "next";
 import { LegalLayout } from "@/components/legal/LegalLayout";
 
 export const metadata: Metadata = {
-  title: "FAQ — AshHero",
-  description: "Les réponses aux questions les plus fréquentes sur AshHero.",
+  title: "FAQ — Wisp",
+  description: "Les réponses aux questions les plus fréquentes sur Wisp.",
   alternates: { canonical: "/faq" },
   robots: { index: true, follow: true },
 };
 
 const faqs = [
   {
-    q: "AshHero, c'est quoi exactement ?",
+    q: "Wisp, c'est quoi exactement ?",
     a: "Une app mobile de sevrage tabagique qui transforme chaque envie de fumer en combat RPG. Tu vois L'Envie comme un boss avec une barre de vie, et tu la fais baisser avec de vraies actions.",
   },
   {
@@ -19,7 +19,7 @@ const faqs = [
   },
   {
     q: "Est-ce que ça remplace un suivi médical ?",
-    a: "Non. AshHero est un outil d'accompagnement, pas un traitement. En cas de dépendance sévère ou de besoin de suivi, un professionnel de santé reste la meilleure ressource.",
+    a: "Non. Wisp est un outil d'accompagnement, pas un traitement. En cas de dépendance sévère ou de besoin de suivi, un professionnel de santé reste la meilleure ressource.",
   },
   {
     q: "Et si je craque un jour ?",
@@ -27,7 +27,7 @@ const faqs = [
   },
   {
     q: "Quand l'app sera-t-elle disponible ?",
-    a: "AshHero arrive sur iOS et Android. La liste d'attente donne un accès anticipé dès l'ouverture — inscris-toi pour être prévenu en premier.",
+    a: "Wisp arrive sur iOS et Android. La liste d'attente donne un accès anticipé dès l'ouverture — inscris-toi pour être prévenu en premier.",
   },
   {
     q: "Est-ce gratuit ?",

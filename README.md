@@ -1,12 +1,12 @@
-# AshHero — site vitrine
+# Wisp — site vitrine
 
-Landing page officielle d'[AshHero], l'app mobile qui transforme le sevrage tabagique en boss fight.
+Landing page officielle d'[Wisp], l'app mobile qui transforme le sevrage tabagique en boss fight.
 Next.js (App Router) · TypeScript strict · Tailwind CSS v4 · Framer Motion · 100 % SSG, prêt pour Vercel.
 
 ## Design system
 
 Tous les tokens (couleurs, radius, ombres, typo) sont extraits du fichier de référence
-`assets/ashhero-ui-frames_1.html` (les 22 frames de l'app) et déclarés dans
+`assets/wisp-ui-frames_1.html` (les 22 frames de l'app) et déclarés dans
 [`app/globals.css`](app/globals.css) via `@theme` (config Tailwind v4). Chaque token est
 commenté avec son sélecteur d'origine — ne pas modifier une valeur sans vérifier la source.
 
@@ -27,7 +27,9 @@ Variables d'environnement (`.env.local`) :
 | Variable | Rôle |
 |---|---|
 | `NEXT_PUBLIC_SITE_URL` | URL canonique (metadata, sitemap, robots). |
-| `NEXT_PUBLIC_FORMSPREE_ID` | ID du formulaire [Formspree](https://formspree.io) pour la waitlist. Tant qu'il est vide, le formulaire affiche un message « pas encore branchée ». |
+| `RESEND_API_KEY` | Clé API [Resend](https://resend.com), fournie par l'intégration Vercel Marketplace. |
+| `WAITLIST_FROM_EMAIL` | Expéditeur des notifications waitlist. Nécessite un domaine vérifié dans Resend (sinon `onboarding@resend.dev`). |
+| `WAITLIST_TO_EMAIL` | Boîte qui reçoit les inscriptions. |
 
 Vérifications :
 
@@ -47,9 +49,9 @@ npm run build      # build de prod (SSG)
 
 ### Domaine custom
 
-1. **Settings → Domains** du projet Vercel → **Add** → saisir le domaine (ex. `ashhero.app`).
+1. **Settings → Domains** du projet Vercel → **Add** → saisir le domaine (ex. `wisp.app`).
 2. Chez le registrar, pointer le domaine vers Vercel :
-   - apex (`ashhero.app`) : enregistrement `A` → `76.76.21.21` ;
+   - apex (`wisp.app`) : enregistrement `A` → `76.76.21.21` ;
    - sous-domaine (`www`) : `CNAME` → `cname.vercel-dns.com`.
 3. Attendre la propagation DNS ; Vercel provisionne le certificat HTTPS automatiquement.
 4. Mettre à jour `NEXT_PUBLIC_SITE_URL` avec le domaine final et redéployer

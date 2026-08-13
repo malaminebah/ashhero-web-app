@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 /* ============================================================
-   AshHero — Design tokens
-   Source : assets/ashhero-ui-frames_1.html (22 frames de l'app).
+   Wisp — Design tokens
+   Source : assets/wisp-ui-frames_1.html (22 frames de l'app).
    Chaque token référence le sélecteur d'origine dans le fichier
    de référence — ne pas modifier une valeur sans vérifier la source.
    Tailwind v4 : tout token --color-* / --radius-* / --shadow-*
@@ -26,7 +26,7 @@
   --color-primary-deep: #5b21b6; /* texte .btn-s */
   --color-primary-soft: #f3eeff; /* fond .btn-s */
   --color-primary-tint: #f6f2ff; /* fond .choice.on */
-  --color-brand: #9b87f5; /* .logo « ashhero » */
+  --color-brand: #9b87f5; /* .logo « wisp » */
   --color-heading-plum: #3b2b63; /* h1.page, .flabel b */
   --color-ink: #171717; /* .flow texte principal */
   --color-ink-2: #64748b; /* .body */

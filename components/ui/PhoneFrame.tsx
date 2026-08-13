@@ -8,10 +8,12 @@ import type { ReactNode } from "react";
 export function PhoneFrame({
   children,
   statusColor = "#fff",
+  hideStatusBar = false,
   className = "",
 }: {
   children: ReactNode;
   statusColor?: string;
+  hideStatusBar?: boolean;
   className?: string;
 }) {
   return (
@@ -19,14 +21,16 @@ export function PhoneFrame({
       className={`relative h-[420px] w-[200px] shrink-0 overflow-hidden rounded-[32px] border-[6px] border-[#0a0a0a] ${className}`}
       style={{ boxShadow: "var(--shadow-frame)" }}
     >
-      <div
-        aria-hidden
-        className="absolute inset-x-0 top-0 z-10 flex items-center justify-between px-4 pt-2 text-[10px] font-extrabold"
-        style={{ color: statusColor }}
-      >
-        <span>9:41</span>
-        <span>●●●</span>
-      </div>
+      {!hideStatusBar && (
+        <div
+          aria-hidden
+          className="absolute inset-x-0 top-0 z-10 flex items-center justify-between px-4 pt-2 text-[10px] font-extrabold"
+          style={{ color: statusColor }}
+        >
+          <span>9:41</span>
+          <span>●●●</span>
+        </div>
+      )}
       {children}
     </div>
   );

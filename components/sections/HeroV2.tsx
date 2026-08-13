@@ -2,6 +2,7 @@
 
 import { Fragment } from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import Image from "next/image";
 import { Hero } from "@/components/sprites/Sprite";
 import { PillButton } from "@/components/ui/PillButton";
 import { Magnetic } from "@/components/ui/Magnetic";
@@ -50,12 +51,15 @@ export function HeroV2() {
       {/* Nav */}
       <header className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between">
         <div className="flex items-center gap-2.5">
-          <img
+          <Image
             src="/logo.png"
-            alt="AshHero"
-            className="h-9 w-9 rounded-full object-cover"
+            alt="Wisp"
+            width={40}
+            height={40}
+            priority
+            className="size-[40px] rounded-full object-cover"
           />
-          <span className="text-[26px] font-extrabold tracking-tight text-brand">ashhero</span>
+          <span className="text-[26px] font-extrabold tracking-tight text-brand">wisp</span>
         </div>
         <button
           onClick={() => setLang(lang === "fr" ? "en" : "fr")}
@@ -115,7 +119,7 @@ export function HeroV2() {
             animate={reduceMotion ? undefined : { y: [0, -14, 0] }}
             transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
           >
-            <Hero pose="victory" width={230} height={280} label={t.finalCta.heroLabel} />
+            <Hero pose="victory" width={300} height={380} label={t.finalCta.heroLabel} />
           </motion.div>
         </motion.div>
       </div>

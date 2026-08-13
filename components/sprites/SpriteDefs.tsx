@@ -1,6 +1,6 @@
 /**
- * Sprite SVG AshHero — symbols copiés à l'identique depuis
- * assets/ashhero-ui-frames_1.html (ne pas redessiner les personnages).
+ * Sprite SVG Wisp — symbols copiés à l'identique depuis
+ * assets/wisp-ui-frames_1.html (ne pas redessiner les personnages).
  * À monter une seule fois dans la page ; les visuels s'y réfèrent
  * via <use href="#h-idle" /> etc. (composants Hero/Boss/Icon).
  */

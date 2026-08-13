@@ -12,7 +12,7 @@ export function LegalLayout({ title, children }: { title: string; children: Reac
     <div className="min-h-screen bg-flow-bg">
       <header className="mx-auto flex w-full max-w-3xl items-center justify-between px-6 pt-10">
         <Link href="/" className="text-2xl font-extrabold tracking-tight text-brand">
-          ashhero
+          wisp
         </Link>
         <Link href="/" className="text-sm font-bold text-primary hover:underline">
           ← Retour à l&apos;accueil

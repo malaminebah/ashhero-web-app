@@ -10,9 +10,9 @@ export function ManifestoV2() {
   const { t } = useI18n();
   const m = t.manifesto;
   return (
-    <section className="relative overflow-hidden bg-section-cream px-6 py-28 text-fg md:py-40">
+    <section className="relative overflow-hidden bg-section-cream px-6 py-16 text-fg md:py-24">
       <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
-        <div className="relative mb-14 flex h-[220px] w-full items-center justify-center">
+        <div className="relative mb-10 flex h-[180px] w-full items-center justify-center">
           <motion.div
             aria-hidden
             initial={{ opacity: 0 }}
@@ -41,7 +41,7 @@ export function ManifestoV2() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.4 }}
           transition={{ delay: 0.2, duration: 0.6, ease: EASE_OUT }}
-          className="mt-6 max-w-xl text-lg leading-relaxed text-game-label"
+          className="mt-6 max-w-xl text-base font-normal leading-relaxed text-game-label"
         >
           {m.bodyPre}
           <strong className="font-extrabold text-primary">{m.bossName}</strong>

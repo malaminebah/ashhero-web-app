@@ -11,13 +11,13 @@ export function LangProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>("fr");
 
   useEffect(() => {
-    const saved = localStorage.getItem("ashhero-lang") as Lang | null;
+    const saved = localStorage.getItem("wisp-lang") as Lang | null;
     if (saved === "fr" || saved === "en") setLangState(saved);
   }, []);
 
   function setLang(l: Lang) {
     setLangState(l);
-    localStorage.setItem("ashhero-lang", l);
+    localStorage.setItem("wisp-lang", l);
   }
 
   return (

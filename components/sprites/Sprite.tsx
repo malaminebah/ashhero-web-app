@@ -1,5 +1,5 @@
 /**
- * Accès typé aux symbols du sprite AshHero (voir SpriteDefs.tsx).
+ * Accès typé aux symbols du sprite Wisp (voir SpriteDefs.tsx).
  * Les viewBox reprennent celles du fichier de référence pour garder
  * les proportions exactes des personnages.
  */

@@ -32,12 +32,16 @@ export function SplitText({
       >
         {words.map((word, i) => (
           <Fragment key={i}>
+            {/* paddingRight + marginRight opposée : la boîte de clip couvre le
+                dernier glyphe malgré le tracking négatif, sans changer la chasse. */}
             <span
               style={{
                 display: "inline-block",
                 overflow: "hidden",
                 verticalAlign: "bottom",
                 paddingBottom: "0.1em",
+                paddingRight: "0.05em",
+                marginRight: "-0.05em",
               }}
             >
               <motion.span

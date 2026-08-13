@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { LegalLayout } from "@/components/legal/LegalLayout";
 
 export const metadata: Metadata = {
-  title: "Mentions légales — AshHero",
-  description: "Éditeur, hébergement et contact du site AshHero.",
+  title: "Mentions légales — Wisp",
+  description: "Éditeur, hébergement et contact du site Wisp.",
   alternates: { canonical: "/mentions-legales" },
   robots: { index: true, follow: true },
 };
@@ -33,7 +33,7 @@ export default function MentionsLegalesPage() {
       <section>
         <h2 className="text-xl font-extrabold text-ink">Contact</h2>
         <p className="mt-2">
-          Pour toute question sur AshHero ou ce site : [email de contact à compléter].
+          Pour toute question sur Wisp ou ce site : [email de contact à compléter].
         </p>
       </section>
 

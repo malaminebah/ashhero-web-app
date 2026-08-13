@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "AshHero — transforme ton arrêt du tabac en boss fight";
+export const alt = "Wisp — transforme ton arrêt du tabac en boss fight";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -23,7 +23,7 @@ export default function OpengraphImage() {
           fontFamily: "sans-serif",
         }}
       >
-        <div style={{ fontSize: 56, fontWeight: 800, color: "#9B87F5" }}>ashhero</div>
+        <div style={{ fontSize: 56, fontWeight: 800, color: "#9B87F5" }}>wisp</div>
         <div style={{ fontSize: 72, fontWeight: 900, textAlign: "center", maxWidth: 1000, lineHeight: 1.1 }}>
           Transforme ton arrêt en boss fight
         </div>

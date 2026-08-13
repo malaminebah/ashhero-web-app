@@ -68,7 +68,7 @@ export function PricingSection() {
                 <Icon name="crown" size={32} className="text-gold-shadow" label={p.premium.name} />
                 <div>
                   <h3 className="text-xl font-extrabold text-heading-plum">
-                    AshHero <span className="text-gold-shadow">Premium</span>
+                    Wisp <span className="text-gold-shadow">Premium</span>
                   </h3>
                   <div className="mt-3 flex items-baseline gap-1.5">
                     <span className="font-display text-4xl font-extrabold text-gold-shadow">{p.premium.price}</span>

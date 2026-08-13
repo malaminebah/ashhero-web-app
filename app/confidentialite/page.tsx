@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { LegalLayout } from "@/components/legal/LegalLayout";
 
 export const metadata: Metadata = {
-  title: "Politique de confidentialité — AshHero",
-  description: "Comment AshHero collecte et protège tes données sur ce site.",
+  title: "Politique de confidentialité — Wisp",
+  description: "Comment Wisp collecte et protège tes données sur ce site.",
   alternates: { canonical: "/confidentialite" },
   robots: { index: true, follow: true },
 };
@@ -20,24 +20,24 @@ export default function ConfidentialitePage() {
       <section>
         <h2 className="text-xl font-extrabold text-ink">Donnée collectée</h2>
         <p className="mt-2">
-          Le formulaire de liste d&apos;attente collecte uniquement ton adresse email. Elle est
-          transmise à{" "}
+          Le formulaire de liste d&apos;attente collecte uniquement ton adresse email. Elle nous
+          est transmise par email via{" "}
           <a
-            href="https://formspree.io"
+            href="https://resend.com"
             target="_blank"
             rel="noreferrer"
             className="font-bold text-primary hover:underline"
           >
-            Formspree
+            Resend
           </a>
-          , notre prestataire de gestion de formulaires, qui agit en tant que sous-traitant.
+          , notre prestataire d&apos;envoi d&apos;emails, qui agit en tant que sous-traitant.
         </p>
       </section>
 
       <section>
         <h2 className="text-xl font-extrabold text-ink">Finalité et base légale</h2>
         <p className="mt-2">
-          Ton email sert uniquement à t&apos;informer du lancement d&apos;AshHero et, si tu le
+          Ton email sert uniquement à t&apos;informer du lancement d&apos;Wisp et, si tu le
           souhaites, à t&apos;accorder un accès anticipé. La base légale est ton consentement,
           donné en soumettant le formulaire.
         </p>

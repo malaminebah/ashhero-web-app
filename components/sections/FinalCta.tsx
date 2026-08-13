@@ -15,7 +15,7 @@ export function FinalCta() {
   const c = t.finalCta;
 
   return (
-    <section id="waitlist" className="relative overflow-hidden bg-section-cream px-6 py-28 text-ink md:py-36">
+    <section id="waitlist" className="relative overflow-hidden bg-section-cream px-6 py-16 text-ink md:py-24">
       <ArenaBackdrop vignette={false} />
       <div className="relative mx-auto flex max-w-2xl flex-col items-center text-center">
         <motion.div
@@ -28,7 +28,7 @@ export function FinalCta() {
           text={c.title}
           className="mt-8 w-full text-center text-3xl font-extrabold leading-tight tracking-tight text-heading-plum sm:text-4xl lg:text-5xl"
         />
-        <p className="mx-auto mt-5 max-w-lg text-lg leading-relaxed text-ink-2">
+        <p className="mx-auto mt-4 max-w-lg text-base font-normal leading-relaxed text-ink-2">
           {c.body}
         </p>
         <div className="mt-9 flex w-full justify-center">
