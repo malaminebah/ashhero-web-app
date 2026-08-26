@@ -70,11 +70,17 @@ export function PricingSection() {
                   <h3 className="text-xl font-extrabold text-heading-plum">
                     Wisp <span className="text-gold-shadow">Premium</span>
                   </h3>
-                  <div className="mt-3 flex items-baseline gap-1.5">
+                  <div className="mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                    <span className="text-lg font-bold text-game-label line-through">{p.premium.priceWas}</span>
                     <span className="font-display text-4xl font-extrabold text-gold-shadow">{p.premium.price}</span>
                     <span className="text-sm font-bold text-ink-2">{p.premium.period}</span>
                   </div>
-                  <p className="mt-1 text-sm text-ink-2">{p.premium.desc}</p>
+                  <p className="mt-2 text-sm text-ink-2">
+                    {p.premium.desc}{" "}
+                    <span className="text-game-label line-through">{p.premium.annualPriceWas}</span>{" "}
+                    <span className="font-bold text-gold-shadow">{p.premium.annualPrice}</span>
+                    <span className="text-game-label"> — {p.premium.descDetail}</span>
+                  </p>
                 </div>
                 <ul className="flex flex-1 flex-col gap-2.5 text-sm font-bold text-ink">
                   {p.premium.perks.map((perk) => (
