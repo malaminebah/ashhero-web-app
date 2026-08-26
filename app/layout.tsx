@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { Nunito, Bricolage_Grotesque } from "next/font/google";
 import { GrainOverlay } from "@/components/ui/GrainOverlay";
 import { SpriteDefs } from "@/components/sprites/SpriteDefs";
@@ -96,6 +97,7 @@ export default function RootLayout({
           <GrainOverlay />
           {children}
         </LangProvider>
+        <Analytics />
       </body>
     </html>
   );

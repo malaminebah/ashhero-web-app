@@ -172,6 +172,7 @@ const fr = {
     success: "Bienvenue dans la guilde, héros. On t'écrit dès que l'arène ouvre.",
     emailError: "Entre un email valide pour rejoindre la guilde.",
     sendError: "L'envoi a échoué — réessaie dans un instant.",
+    rateLimit: "Trop de tentatives. Attends une minute avant de réessayer.",
     notReady: "La waitlist n'est pas encore branchée (NEXT_PUBLIC_FORMSPREE_ID manquant).",
   },
   footer: {
@@ -357,6 +358,7 @@ const en: typeof fr = {
     success: "Welcome to the guild, hero. We'll write as soon as the arena opens.",
     emailError: "Enter a valid email to join the guild.",
     sendError: "Send failed — please try again.",
+    rateLimit: "Too many attempts. Wait a minute before trying again.",
     notReady: "Waitlist not connected yet (NEXT_PUBLIC_FORMSPREE_ID missing).",
   },
   footer: {

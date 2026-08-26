@@ -163,13 +163,13 @@ export function FeaturesBento() {
           <motion.div {...fadeUp} className="md:col-span-7">
             <TiltCard className="h-full">
               <div className="flex h-full flex-col overflow-hidden rounded-card bg-game-card" style={cardBorder}>
-                <div className="relative min-h-[220px] flex-1 overflow-hidden">
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#0d0818]">
                   <Image
-                    src="/screens/combat-lobby.png"
+                    src="/screens/arena.png"
                     alt={f.arenas.arenaLabel}
                     fill
                     sizes="(max-width:768px) 100vw, 50vw"
-                    className="object-cover object-top"
+                    className="object-cover object-center"
                   />
                 </div>
                 <div className="p-6">

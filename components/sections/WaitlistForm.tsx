@@ -29,8 +29,13 @@ export function WaitlistForm() {
       const res = await fetch("/api/waitlist", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: email.trim(), _gotcha: gotcha }),
+        body: JSON.stringify({ email: email.trim().slice(0, 254), _gotcha: gotcha }),
       });
+      if (res.status === 429) {
+        setStatus("idle");
+        setFieldError(w.rateLimit);
+        return;
+      }
       setStatus(res.ok ? "success" : "error");
     } catch {
       setStatus("error");
@@ -61,9 +66,10 @@ export function WaitlistForm() {
           name="email"
           autoComplete="email"
           required
+          maxLength={254}
           placeholder={w.placeholder}
           value={email}
-          onChange={(e) => setEmail(e.target.value)}
+          onChange={(e) => setEmail(e.target.value.slice(0, 254))}
           aria-invalid={fieldError ? true : undefined}
           aria-describedby={fieldError ? "waitlist-error" : undefined}
           className="h-13 w-full max-w-sm shrink-0 rounded-input border-[1.5px] border-border-light bg-flow-surface px-4 text-base text-ink outline-none placeholder:text-ink-3 focus:border-boss sm:w-[280px] sm:max-w-none"
